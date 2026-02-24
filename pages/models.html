@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computational Models — Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>Computational Models</h1>
+  <p class="subtitle">From phase oscillators to growing synthetic brains — the models that bridge structure and function</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span>
+    Computational Models
+  </nav>
+
+  <p class="reveal" style="font-size:1.05rem; color:var(--ink-secondary);">Analytical methods (graph theory, NBS, coupling analysis) describe patterns in data. Computational models go further: they propose <em>mechanisms</em> — mathematical equations that, when driven by real structural connectivity, generate predictions about functional connectivity. If the model's predictions match empirical data, it suggests the mechanism is plausible. If they match better on healthy brains than patient brains, it reveals specifically where the disease deviates from the healthy mechanism.</p>
+
+  <!-- ============ KURAMOTO ============ -->
+  <section class="section reveal">
+    <h2>Part I: The Kuramoto Model</h2>
+    <span class="tag rust">Phase Oscillators</span>
+    <span class="tag teal">Metastability</span>
+    <span class="tag gold">SC → Simulated FC</span>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Basic Idea — Before the Equations</h3>
+
+    <p>Imagine a collection of metronomes sitting on a common shelf. Each metronome has a slightly different natural tick rate. If the shelf is rigid (strong coupling), they all synchronise — all tick together. If you disconnect the shelf entirely (no coupling), each ticks at its own rate, completely out of phase with the others. At an <em>intermediate</em> shelf flexibility, something interesting happens: you get clusters of synchronised metronomes, with different clusters sometimes syncing briefly then drifting apart — a rich, ever-changing pattern. This intermediate regime is called <strong>metastability</strong>.</p>
+
+    <p>The brain is hypothesised to operate in something like this metastable regime. Different brain regions (the "metronomes") have their own oscillation tendencies but are coupled through white matter tracts (the "shelf"). The pattern of connections — the structural connectivity — determines which regions tend to synchronise together, producing the resting-state networks we observe in fMRI.</p>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Mathematical Model</h3>
+
+    <div class="formula-box">
+      <span class="formula">dθᵢ/dt = ωᵢ + k · Σⱼ SC[i,j] · sin(θⱼ(t − τᵢⱼ) − θᵢ(t))</span>
+      <p class="formula-caption">Where: θᵢ = instantaneous phase of oscillator i (brain region i) | ωᵢ = natural frequency of region i (typically drawn from a distribution around 40–80 Hz) | k = global coupling parameter (a scalar that scales all connections equally) | SC[i,j] = structural connectivity weight between regions i and j | τᵢⱼ = conduction delay between regions i and j (computed as fibre length divided by assumed conduction velocity) | The sin() term pulls oscillators toward in-phase synchrony when they are similar phase, and away when they are antiphase.</p>
+    </div>
+
+    <div class="callout callout-info">
+      <p><strong>Why sin(θⱼ − θᵢ)?</strong> This coupling term has a convenient property: when two oscillators are in phase (θⱼ − θᵢ = 0), sin = 0 and there's no coupling force — they're already synchronised. When they're out of phase, the sin term is largest and pulls them together most strongly. This makes the model self-organising: synchrony requires no external forcing, it emerges from the interaction.</p>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">From Phase Signals to Simulated FC</h3>
+    <p>Running the differential equations forward in time (typically for seconds to minutes of simulated time) produces a phase time-series θᵢ(t) for each brain region. From these, the simulated fMRI-like signals are constructed:</p>
+
+    <div class="formula-box">
+      <span class="formula">x_i(t) = sin(θᵢ(t))</span>
+      <span class="formula">simFC[i,j] = Pearson_correlation(xᵢ, xⱼ)</span>
+      <p class="formula-caption">This simulated FC matrix can then be directly compared to empirically measured resting-state FC. Quality of fit is typically quantified as the Pearson correlation between the upper triangle of simFC and empirical FC.</p>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Crucial Parameter: k (Global Coupling)</h3>
+    <p>The global coupling parameter k is typically swept across a range (e.g., k = 0 to 5) and the model is evaluated at each value. Three regimes emerge:</p>
+
+    <div class="card-grid" style="margin:1rem 0;">
+      <div class="card card-accent sage">
+        <h4>Low k (Subcritical)</h4>
+        <p>Oscillators barely influence each other. Each runs at its own natural frequency. Simulated FC ≈ 0 everywhere. Poor match to empirical FC.</p>
+      </div>
+      <div class="card card-accent gold">
+        <h4>Intermediate k (Metastable) ✓</h4>
+        <p><strong>Best match to empirical FC.</strong> Partially synchronised clusters form and dissolve dynamically. The simulated FC reproduces resting-state network structure. This is the "optimal" coupling regime.</p>
+      </div>
+      <div class="card card-accent rust">
+        <h4>High k (Supercritical)</h4>
+        <p>All oscillators synchronise completely (R → 1). Simulated FC → 1 everywhere. Again poor match to the heterogeneous pattern of empirical FC.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">What the Model Contributes Over Just Using SC</h3>
+    <p>If SC already predicts FC, why not just use SC directly? Because the mapping from SC to FC is nonlinear and state-dependent — the same SC can produce different FC patterns at different coupling regimes, and the Kuramoto model provides a principled way to navigate this relationship. Finger et al. (PLoS Computational Biology, 2016) quantified this directly: raw SC explained ~23% of variance in empirical FC; the Kuramoto model with optimised parameters pushed this to ~54%.</p>
+  </section>
+
+  <!-- Published Kuramoto examples -->
+  <section class="section reveal">
+    <h2>The Kuramoto Model in Published Research</h2>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Cabral et al. (NeuroImage, 2011) — Establishing the Pipeline <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p><strong>Setup:</strong> 66-node structural connectivity matrix from Hagmann et al. (2008) DSI data. Each region assigned a ~60 Hz oscillator. Conduction delays computed from fibre tract lengths (assuming 10 m/s conduction velocity). Global coupling k swept from 0 to 5.</p>
+        <p><strong>Key finding:</strong> At intermediate k, slow fluctuations (~0.1 Hz) emerged spontaneously from the interaction of 60 Hz gamma-band oscillators — matching the timescale of resting-state fMRI signals. The simulated FC correlated significantly with empirical FC. <em>No noise was required</em> — the dynamics emerged purely from structural coupling.</p>
+        <p><strong>Significance:</strong> This established the canonical Kuramoto connectomics pipeline and demonstrated that the slow timescale of resting-state fMRI is not directly imposed but emerges from the interaction of faster oscillations through the structured brain network.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Hellyer et al. (Journal of Neuroscience, 2015) — Traumatic Brain Injury <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p><strong>Setup:</strong> Individualized SC matrices from 63 traumatic brain injury (TBI) patients and 26 healthy controls. Each person's own SC matrix was used as the coupling matrix in their Kuramoto simulation. The model was run at optimised coupling and metastability was computed as the standard deviation of R(t).</p>
+        <p><strong>Key finding:</strong> Metastability was significantly reduced in TBI patients compared to controls (t = −4.90, p &lt; 0.0001). Crucially, lower metastability correlated with worse cognitive flexibility and processing speed.</p>
+        <p><strong>Significance:</strong> This established a three-step mechanistic bridge: <em>structural disconnection → reduced metastability → cognitive impairment.</em> It was one of the first demonstrations that Kuramoto model dynamics on individual patient SC could predict their cognitive outcomes.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Váša et al. (BMC Neuroscience, 2015) — Hub Dynamics <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p><strong>Setup:</strong> 219-region connectome. Hub nodes defined as the top 10% of degree-ranked nodes.</p>
+        <p><strong>Key finding:</strong> Hub nodes synchronised with each other <em>before</em> any individual functional module achieved internal synchrony (p &lt; 10⁻⁶). When hub-to-hub connections were suppressed (simulating the rich-club disruption in schizophrenia), the system fragmented into isolated modules unable to achieve global coordination.</p>
+        <p><strong>Significance:</strong> Directly modelled the mechanistic consequences of schizophrenia's rich-club disruption in silico. Showed that hub connections are necessary for global integration — not just statistically important, but dynamically necessary for the formation of coherent whole-brain states.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Lee, Bullmore &amp; Frangou (NeuroImage, 2017) — Which Metrics Does the Model Reproduce? <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p><strong>Question:</strong> Not all graph metrics may be equally well reproduced by Kuramoto simulations. Which ones should researchers trust in Kuramoto-based analyses?</p>
+        <p><strong>Findings:</strong> Global measures (global efficiency, characteristic path length) showed much better convergence between simulated and empirical FC than local measures (clustering coefficient, local efficiency). Hub-related measures converged well, confirming the model's strength for studying integration and hub organisation specifically.</p>
+        <p><strong>Practical implication:</strong> If you are using Kuramoto simulations to test hypotheses about schizophrenia's hub disruption, the model is well-validated for that purpose. If you're testing clustering-related hypotheses, be more cautious about the model's fidelity.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ GENERATIVE ============ -->
+  <section class="section reveal">
+    <h2>Part II: Generative Network Models</h2>
+    <span class="tag plum">SC Generation</span>
+    <span class="tag rust">Developmental Rules</span>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">A Different Question</h3>
+    <p>The Kuramoto model asks: "Given this SC, what FC dynamics does it produce?" Generative network models ask the opposite, earlier question: <strong>"What rules produced this SC in the first place?"</strong> They try to grow synthetic connectomes by adding connections probabilistically, guided by simple rules, and test whether the resulting synthetic networks match the statistics of real measured connectomes.</p>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Core Equation</h3>
+
+    <div class="formula-box">
+      <span class="formula">P(i,j) ∝ d(i,j)^η · T(i,j)^γ</span>
+      <p class="formula-caption">The probability of adding a connection between regions i and j is proportional to: d(i,j) = Euclidean distance between regions (η typically negative — shorter connections preferred, reflecting metabolic cost of long axons) | T(i,j) = a topological or biological "incentive" term (different models use different T) | γ = controls how strongly the topological incentive is weighted. The two free parameters η and γ are fitted to best reproduce the statistics of the real connectome.</p>
+    </div>
+
+    <div class="callout callout-key">
+      <p><strong>Why does distance matter?</strong> Axons are metabolically expensive to grow and maintain — longer axons require more myelin, more energy for signal propagation, and more space. The brain shows a strong distance penalty: the majority of connections are short-range. The η parameter captures this — more negative η = stronger preference for short connections.</p>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Topological Term T: 13 Models Compared</h3>
+    <p>Betzel et al. (NeuroImage, 2016) systematically evaluated 13 different topological terms T across three independent datasets (~380 participants total). Each model combined the same distance penalty with a different T:</p>
+
+    <div class="table-wrap" style="margin:1.5rem 0;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Model Type</th><th>T(i,j) =</th><th>Performance</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Matching Index ✓ (winner)</strong></td>
+            <td>Fraction of shared neighbours between i and j</td>
+            <td>Best across all three datasets — nodes prefer connecting to nodes that share their neighbourhood</td>
+          </tr>
+          <tr>
+            <td>Clustering coefficient</td>
+            <td>Average clustering of i and j</td>
+            <td>Good but consistently outperformed by matching index</td>
+          </tr>
+          <tr>
+            <td>Degree (preferential attachment)</td>
+            <td>degree(i) · degree(j)</td>
+            <td>Moderate; captures hub formation but not topological homophily</td>
+          </tr>
+          <tr>
+            <td>Betweenness centrality</td>
+            <td>Product of betweenness centralities</td>
+            <td>Moderate performance</td>
+          </tr>
+          <tr>
+            <td>Pure geometric (distance only)</td>
+            <td>1 (no topological term)</td>
+            <td><strong>Worst performer</strong> — geometry alone cannot reproduce brain topology</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">Evaluating Model Quality</h3>
+    <p>How do you know if a generative model successfully reproduced a real connectome? Comparing just the total number of edges or average degree is not enough — you need to compare the full statistical distributions. The standard energy function is:</p>
+
+    <div class="formula-box">
+      <span class="formula">E = max(KS_degree, KS_clustering, KS_betweenness, KS_edge-length)</span>
+      <p class="formula-caption">Each KS (Kolmogorov–Smirnov) statistic tests whether the distribution of that graph property in the synthetic network matches the distribution in the real network. Taking the maximum means the model must simultaneously reproduce all four distributions — the "weakest link" determines the overall quality score. Lower E = better model.</p>
+    </div>
+  </section>
+
+  <!-- GNM in SZ -->
+  <section class="section reveal">
+    <h2>Generative Models in Schizophrenia</h2>
+
+    <p>Zhang, Braun, Harneit et al. (NeuroImage, 2021) applied generative models to schizophrenia. They fitted the distance-plus-matching-index model to structural connectomes from 152 healthy controls, 66 schizophrenia patients, and 32 unaffected first-degree relatives.</p>
+
+    <div class="callout callout-key">
+      <p><strong>Main finding:</strong> The same model architecture best explained all three groups — but the fitted parameter values differed significantly. Schizophrenia patients showed:</p>
+    </div>
+
+    <div class="card-grid" style="margin:1rem 0;">
+      <div class="card card-accent rust">
+        <h4>Weaker Spatial Constraint (η less negative)</h4>
+        <p>The brain's normal preference for short-range connections is reduced. The developmental or metabolic pressure to keep connections local is weakened in schizophrenia.</p>
+      </div>
+      <div class="card card-accent plum">
+        <h4>Weaker Topological Facilitation (γ less positive)</h4>
+        <p>The tendency to connect to nodes that share neighbours is reduced. The normal principle of topological homophily ("connect to those like you") is disrupted.</p>
+      </div>
+      <div class="card card-accent teal">
+        <h4>Intermediate in Relatives</h4>
+        <p>First-degree relatives (shared ~50% of genetic material with patients) showed parameter values between patients and unrelated controls — suggesting these parameters index genetic vulnerability to schizophrenia.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:1rem;"><strong>The spatial constraint parameter η was associated with polygenic risk scores for schizophrenia</strong> — connecting macroscopic network wiring rules to molecular genetics. This suggests that the generative model parameters are not abstract mathematical descriptors but biological fingerprints of the developmental processes that go wrong in schizophrenia.</p>
+
+    <div class="citation">
+      <p>"Our data suggest that the macroscale wiring properties of the brain captured by generative network models may reflect the molecular genetic architecture underlying schizophrenia susceptibility." — Zhang et al., NeuroImage, 2021</p>
+    </div>
+  </section>
+
+  <!-- Beyond Kuramoto -->
+  <section class="section reveal">
+    <h2>Part III: Beyond Kuramoto — Other Biophysical Models</h2>
+
+    <p>The Kuramoto model is the most widely used whole-brain model in connectomics because of its relative simplicity and computational efficiency. But three other model families are also commonly used, each with different trade-offs (Patow et al., Nature Reviews Methods Primers, 2024):</p>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Wilson–Cowan Model <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Models each brain region as interacting populations of excitatory (E) and inhibitory (I) neurons, governed by sigmoidal firing rate equations. More biophysically detailed than Kuramoto. Can model the effects of changing E/I balance at specific brain regions. Useful for studying how pharmacological interventions (which change E/I) would affect whole-brain dynamics.</p>
+        <p><strong>Limitation:</strong> More parameters, harder to fit, less tractable for very large parcellations.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Stuart–Landau / Hopf Model <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Models each region as a Stuart–Landau oscillator (a supercritical Hopf bifurcation), which can either exhibit sustained oscillations or exhibit noise-amplified fluctuations depending on a bifurcation parameter. When below the bifurcation point, the node produces noisy fluctuations; above it, sustained rhythmic oscillations. This allows the model to capture the shift between "noisy" and "rhythmic" dynamics that characterises different brain states and diseases.</p>
+        <p><strong>Advantage:</strong> Mathematically tractable, relatively few parameters, captures amplitude as well as phase dynamics (unlike Kuramoto which only models phase).</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Dynamic Mean Field (DMF) Model — Deco–Wang <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>The most biophysically detailed of the three. Models each region as a local recurrent network of excitatory pyramidal cells (using NMDA and AMPA receptor currents) and inhibitory interneurons (using GABA currents). Parameters directly correspond to biological quantities: NMDA gating variable, synaptic coupling strengths, inhibitory feedback. The inhibitory weights are typically fitted subject-by-subject by the condition that each region's long-term firing rate matches a target (homoeostatic constraint).</p>
+        <p><strong>Advantage:</strong> Can model pharmacological effects (NMDA hypofunction → schizophrenia; GABA reduction → anxiety). Has been fitted to schizophrenia patient data to show elevated E/I balance correlates with hallucination severity.</p>
+        <p><strong>Limitation:</strong> Computationally expensive; many parameters; risk of overfitting when fitted to individual patients.</p>
+        <p>Herzog et al. (Network Neuroscience, 2024) developed FastDMF to make large-scale DMF modelling computationally efficient, democratising access to this approach.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="page-nav-row">
+    <a href="analytical-methods.html" class="page-nav-btn">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Analytical Methods</span>
+    </a>
+    <a href="frontier.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">The 2025 Frontier</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

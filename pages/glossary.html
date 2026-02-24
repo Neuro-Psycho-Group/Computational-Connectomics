@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>Glossary of Key Terms</h1>
+  <p class="subtitle">Click any term to expand its definition. Terms are grouped by theme.</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">›</span>
+    Glossary
+  </nav>
+
+  <div class="callout callout-info">
+    <p>Each entry below is written to build understanding from first principles, not just define jargon. If a definition mentions an unfamiliar term, look for it elsewhere in this glossary.</p>
+  </div>
+
+  <!-- ===================== SECTION 1 ===================== -->
+  <section class="section reveal">
+    <h2>Core Connectivity Concepts</h2>
+    <div class="glossary-grid">
+
+      <div class="glossary-item">
+        <div class="glossary-term">Connectome <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A complete map of neural connections in a brain — or a portion of one. The word was coined by Olaf Sporns and Patric Hagmann independently in 2005. At the macro-scale (the scale used in most human research), a connectome is represented as a matrix: rows and columns are brain <em>regions</em> (not individual neurons), and each cell contains a number describing how strongly those regions are connected.</p>
+          <p>At the micro-scale (e.g., the 2024 fly brain map), a connectome maps every individual neuron and synapse. The human brain has ~86 billion neurons and ~100 trillion synapses — micro-scale human connectomics remains far beyond current technology.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Structural Connectivity (SC) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The physical wiring between brain regions — the white matter axon bundles (tracts) carrying signals from one area to another. Measured in living humans using <strong>diffusion MRI</strong>, which tracks how water molecules diffuse along the length of axons, thereby mapping the paths of nerve fibers non-invasively.</p>
+          <p>In a connectivity matrix, SC<sub>ij</sub> captures some property of the tract between region <em>i</em> and region <em>j</em>. This might be: fibre count (how many streamlines were reconstructed), fibre density (streamlines normalised by region size), fractional anisotropy (a measure of fibre order/integrity), or mean diffusivity.</p>
+          <p>SC is relatively stable over time in a given individual, though it changes with development, aging, learning, and disease.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Functional Connectivity (FC) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A statistical measure of how coordinated the <em>activity</em> of two brain regions is over time — specifically, the Pearson correlation between their fMRI BOLD time-series. It does not directly measure direct anatomical connections; two regions with no direct fibre tract can still show high FC because they receive common input from a third region, or are part of the same large-scale network.</p>
+          <p>FC is typically measured during rest ("resting-state FC") — the participant lies still in the scanner doing nothing in particular — which reveals the brain's intrinsic organisation. FC can also be measured during tasks. Unlike SC, FC fluctuates: it changes from session to session, during sleep, under anaesthesia, and in many neurological and psychiatric conditions.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">BOLD Signal / fMRI <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>Blood-Oxygen-Level-Dependent (BOLD) signal is what functional MRI (fMRI) actually measures. When neurons in a region become more active, local blood flow increases, delivering more oxygenated haemoglobin. Because oxygenated and deoxygenated haemoglobin have different magnetic properties, the MRI scanner can detect this change. The result is an indirect measure of neural activity with good spatial resolution (~mm) but poor temporal resolution (~1–2 seconds) compared to the millisecond timescale of actual neural firing.</p>
+          <p>Resting-state fMRI scans typically run for 5–15 minutes. Each brain region produces a time-series of BOLD values. FC is computed as the pairwise correlations between these time-series.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Diffusion MRI / DTI / DSI <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p><strong>Diffusion Tensor Imaging (DTI)</strong> and <strong>Diffusion Spectrum Imaging (DSI)</strong> are MRI techniques that map white matter tracts by measuring the directional diffusion of water molecules. Water diffuses more freely along the length of axons than across them, producing a "signal" of fibre direction at each voxel.</p>
+          <p>A tractography algorithm then traces these direction fields across the brain to reconstruct "streamlines" — estimated paths of axon bundles connecting regions. Connecting up regions from an atlas, you obtain the structural connectivity matrix SC.</p>
+          <p>Key DTI-derived metrics: <strong>Fractional Anisotropy (FA / gFA)</strong> — how directional the diffusion is (0 = perfectly isotropic, 1 = perfectly linear; higher FA = more intact, organised fibres); <strong>Mean Diffusivity (MD) / Apparent Diffusion Coefficient (ADC)</strong> — how much diffusion overall (higher MD can indicate tissue damage, demyelination, or oedema).</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Parcellation / Atlas <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The brain is continuous tissue. To build a connectivity matrix, you need to divide it into discrete <em>regions</em> (nodes). A parcellation or atlas defines these boundaries. Common atlases include the <strong>Desikan–Killiany atlas</strong> (68 cortical + 14 subcortical regions = ~83 total) and the <strong>Lausanne multi-scale atlas</strong> (which progressively subdivides Desikan–Killiany regions into 83, 129, 234, 463, or 1015 nodes).</p>
+          <p>Parcellation choice affects results. Finer parcellations (more nodes) give more spatial detail but are noisier and computationally heavier. Coarser parcellations are more robust but may miss fine-grained patterns. The Lausanne dataset used in schizophrenia research provides all five scales simultaneously, enabling resolution-sensitivity analysis.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2 ===================== -->
+  <section class="section reveal">
+    <h2>Graph Theory Terms</h2>
+    <div class="glossary-grid">
+
+      <div class="glossary-item">
+        <div class="glossary-term">Graph / Network <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>In mathematics, a <strong>graph</strong> consists of <strong>nodes</strong> (vertices) and <strong>edges</strong> (connections between pairs of nodes). Brain regions are nodes; fibre tracts or functional correlations are edges. When edges have numerical weights (like fibre count or correlation strength), it's a <strong>weighted graph</strong>. When edges simply exist or don't (binary), it's an <strong>unweighted graph</strong>.</p>
+          <p>Graph theory provides tools to measure properties of networks that would be invisible if you looked at individual connections in isolation — like which nodes are most central, how efficiently information could flow, or how the network clusters into communities.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Degree &amp; Hub Nodes <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The <strong>degree</strong> of a node is simply the number of connections it has (or, for weighted graphs, the sum of edge weights — called <strong>strength</strong>). Nodes with far more connections than average are called <strong>hubs</strong>.</p>
+          <p>In brain networks, hubs tend to be located in medial frontal, parietal, and insular cortex. They are metabolically expensive (hubs consume more energy per unit tissue) and are critical for global communication — removing a hub disrupts the entire network far more than removing a random node. This hub vulnerability is directly relevant to why schizophrenia's selective hub disruption produces such widespread dysfunction.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Rich Club <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The <strong>rich club</strong> refers to the tendency of high-degree (hub) nodes to be more densely interconnected with each other than would be expected by chance — like a "club" where the most connected nodes are also connected to one another. The <strong>rich club coefficient</strong> quantifies this: it computes the fraction of edges among the top-k highest-degree nodes and normalises by the expected fraction in a random network with the same degree sequence.</p>
+          <p>The brain's rich club — a core set of ~10–15 bilateral hub regions including precuneus, superior frontal gyrus, and superior parietal cortex — forms a dense backbone for global brain communication. Importantly, rich club connections are disproportionately disrupted in schizophrenia (van den Heuvel, Sporns &amp; Collin, JAMA Psychiatry, 2013), producing widespread effects from a relatively small set of damaged connections.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Small-World Network <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A network is "small-world" if it combines <strong>high clustering</strong> (my neighbours tend to be connected to each other too — like tight-knit friend groups) with <strong>short path lengths</strong> (you can still reach any node in relatively few hops — "six degrees of separation").</p>
+          <p>This property was famously characterised by Watts and Strogatz (Nature, 1998) and is found in many real-world networks: social networks, the internet, and the brain. Small-worldness is quantified as the ratio <em>σ = (C/C<sub>rand</sub>) / (L/L<sub>rand</sub>)</em> where C is clustering coefficient and L is characteristic path length, both normalised against random network benchmarks. A value σ > 1 indicates small-world topology. Brain structural networks typically show σ values of 1.5–3.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Global &amp; Local Efficiency <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p><strong>Global efficiency</strong> is the average inverse shortest path length across all pairs of nodes — a measure of how efficiently information can theoretically be passed across the entire network. A network where every node is directly connected to every other would have maximum global efficiency of 1.</p>
+          <p><strong>Local efficiency</strong> is computed for each node's immediate neighbourhood: how efficiently its neighbours are connected to each other (even if you removed the node itself). It captures the network's resilience to local failures.</p>
+          <p>Schizophrenia meta-analyses find reduced global efficiency (effect size g ≈ −0.58) and reduced local efficiency (g ≈ −0.86) in structural connectomes compared to healthy controls, meaning the network is less integrated and less locally fault-tolerant.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Modularity <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>Modularity (Q) measures how well a network can be divided into distinct <strong>communities</strong> or <strong>modules</strong> — groups of nodes densely connected internally but sparsely connected to other groups. High modularity = the network has a clear community structure. Brain networks show significant modularity: they organise into functional systems (default mode network, frontoparietal network, visual network, somatomotor network, etc.).</p>
+          <p>Modularity is computed using algorithms that compare actual within-community edge density to what would be expected by chance. Changes in modularity in disease can reflect either breakdown of normal community boundaries or abnormal isolation of modules from each other.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Betweenness Centrality <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>For a given node, betweenness centrality counts what fraction of all shortest paths between every pair of other nodes passes through it. A node with high betweenness is a critical "bridge" or "bottleneck" in the network — a lot of information flow routes through it.</p>
+          <p>Betweenness centrality identifies different important nodes than degree does. A node might have few connections but sit on the only bridge between two clusters (high betweenness, low degree). Both degree and betweenness can identify vulnerable nodes whose disruption would severely impair network function.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Characteristic Path Length <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The average of the shortest path lengths between all pairs of nodes in the network. A shorter characteristic path length means the network is more integrated — information can travel between any two points quickly on average.</p>
+          <p>In schizophrenia, structural connectomes show longer characteristic path length (effect size g ≈ +0.53 vs. controls), indicating reduced global integration. Characteristic path length is the inverse of global efficiency in concept (longer paths = lower efficiency), though they are computed slightly differently.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 3 ===================== -->
+  <section class="section reveal">
+    <h2>Modelling Terms</h2>
+    <div class="glossary-grid">
+
+      <div class="glossary-item">
+        <div class="glossary-term">Kuramoto Model <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A mathematical model of coupled oscillators originally proposed by Yoshiki Kuramoto in 1975 to study how pendula on a common support can spontaneously synchronise. In computational neuroscience, each brain region is treated as a phase oscillator with its own natural frequency. The structural connectivity matrix determines how strongly each oscillator is coupled to (i.e., pulled towards synchrony with) others.</p>
+          <p>The governing equation for each oscillator <em>i</em> is:<br>
+          <code>dθᵢ/dt = ωᵢ + k·Σⱼ SC<sub>ij</sub> · sin(θⱼ − θᵢ − delay<sub>ij</sub>)</code><br>
+          where θ is phase, ω is natural frequency, k is global coupling strength, and the delay is computed from fibre tract length divided by conduction velocity.</p>
+          <p>Running this system forward in time generates phase signals from which simulated FC can be computed (as phase correlations). At an intermediate coupling strength — the "metastable regime" — the simulated FC can closely match empirically measured resting-state FC. The model allows researchers to test whether observed structural changes can mechanistically explain observed functional changes.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Metastability <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>In the context of the Kuramoto model, metastability refers to the variability of the global synchronisation order parameter <em>R(t)</em> over time. R(t) ranges from 0 (all oscillators have random phases — fully incoherent) to 1 (all oscillators are perfectly synchronised). In the metastable regime, R(t) fluctuates — never fully synchronised, never fully incoherent — producing complex, flexible dynamics where different subgroups synchronise transiently.</p>
+          <p>High metastability is associated with cognitive flexibility and healthy brain function. Hellyer et al. (Journal of Neuroscience, 2015) showed that traumatic brain injury patients have reduced metastability compared to controls, and that this reduced metastability correlated with worse cognitive performance — providing a mechanistic bridge from structural damage to cognitive impairment.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Order Parameter (R) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>In the Kuramoto model, the order parameter R is computed at each time point as the magnitude of the mean phase vector across all oscillators:<br>
+          <code>R·e<sup>iΨ</sup> = (1/N)·Σⱼ e<sup>iθⱼ</sup></code><br>
+          When all phases are identical, vectors point the same way and R = 1. When phases are uniformly distributed around the circle, vectors cancel and R ≈ 0. The time-average ⟨R⟩ gives the overall level of synchronisation; the standard deviation of R(t) gives metastability.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Generative Network Model (GNM) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A class of computational models that attempts to grow a synthetic connectome by adding edges one at a time according to probabilistic rules, starting from a few seed connections. The probability of adding a connection between regions <em>i</em> and <em>j</em> is given by:<br>
+          <code>P(i,j) ∝ d(i,j)^η · T(i,j)^γ</code><br>
+          where d is the Euclidean distance between regions (with η typically negative — preferring shorter connections, reflecting the metabolic cost of long axons), T is a topological or biological "incentive" term, and γ controls how strongly that incentive is weighted.</p>
+          <p>Different models use different T terms: the clustering coefficient of shared neighbours, the matching index (how many neighbours two nodes share), betweenness centrality, degree, or biological similarity (gene expression, cytoarchitecture). The best-performing model across independent datasets uses the <strong>matching index</strong> — nodes preferentially connect to others that share similar neighbours (topological homophily).</p>
+          <p>GNMs address a different question than biophysical models: not "how does structure produce function?" but "what developmental/evolutionary rules produced this structure?"</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">SC–FC Coupling <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A measure of how tightly a region's pattern of structural connections predicts its pattern of functional connections. For each brain region <em>i</em>, you take its row in the SC matrix (all its structural connection weights to every other region) and correlate it with its row in the FC matrix. The resulting correlation — typically computed as Spearman rank correlation — gives a regional SC–FC coupling value.</p>
+          <p>SC–FC coupling is not uniform across the brain. It follows a gradient: highest in primary sensory and motor cortices (which are strongly constrained by their wiring), and lowest in association cortex, especially the default mode network and prefrontal regions. This gradient reflects the cortical hierarchy — higher association areas operate more independently of their structural wiring, enabling flexible cognition.</p>
+          <p>In schizophrenia, SC–FC coupling changes in paradoxical ways across illness stages: first-episode patients show decreased coupling (possibly reflecting active disruption), while chronic patients show increased coupling (possibly reflecting the brain becoming rigidly locked into its remaining structural architecture after rich club connections are lost).</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Dynamic Mean Field (DMF) Model <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A biophysically detailed model developed by Deco, Wang, and colleagues that models each brain region as a local network of excitatory and inhibitory neurons. Unlike the Kuramoto model (which treats each region as a simple phase oscillator), the DMF model explicitly represents NMDA and GABA receptor currents, making it able to model pharmacological and synaptic-level changes.</p>
+          <p>The DMF model can be fitted to individual patient data by adjusting the excitation/inhibition (E/I) ratio at each brain region. In schizophrenia, elevated E/I balance fitted from patient FC data has been shown to correlate with hallucination severity — a direct link between synaptic-level pathology and specific symptom profiles. The DMF model is one of three dominant whole-brain model types standardised by Patow et al. (Nature Reviews Methods Primers, 2024), alongside the Wilson–Cowan and Stuart–Landau/Hopf models.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 4 ===================== -->
+  <section class="section reveal">
+    <h2>Clinical &amp; Biological Terms</h2>
+    <div class="glossary-grid">
+
+      <div class="glossary-item">
+        <div class="glossary-term">Dysconnection Hypothesis <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The leading neuroscientific framework for understanding schizophrenia, formalised by Friston and Stephan (Schizophrenia Research, 2016). It proposes that schizophrenia is fundamentally a disease of <em>connectivity</em> rather than of any single brain region. The core mechanism: aberrant NMDA receptor-mediated synaptic plasticity disrupts how neurons update their connections in response to experience, causing the integration of neural signals across distributed networks to break down.</p>
+          <p>This produces positive symptoms (hallucinations, delusions — interpreted as failures of predictive coding, where the brain misattributes internally generated signals as external), negative symptoms (social withdrawal, flat affect — from degraded motivation and reward networks), and cognitive deficits (working memory, executive function — from frontoparietal network disruption).</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">NMDA Receptor <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>N-methyl-D-aspartate receptors are a type of glutamate receptor (glutamate is the brain's main excitatory neurotransmitter). NMDA receptors are unusual because they require <em>both</em> glutamate binding <em>and</em> postsynaptic depolarisation to open — making them coincidence detectors that are critical for Hebbian learning ("neurons that fire together wire together").</p>
+          <p>NMDA receptor hypofunction (reduced activity) is strongly implicated in schizophrenia: drugs that block NMDA receptors (like ketamine, PCP) produce schizophrenia-like symptoms in healthy individuals. Disrupted NMDA-mediated plasticity impairs the normal processes by which the brain calibrates its own predictions about sensory input, fitting the dysconnection hypothesis.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Fractional Anisotropy (FA / gFA) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A diffusion MRI metric reflecting white matter microstructural integrity. FA ranges from 0 to 1. High FA indicates that water diffusion is highly directional (anisotropic) — meaning axons are well-organised, densely packed, and heavily myelinated. Low FA indicates more isotropic diffusion — suggesting axon damage, loss of myelination, reduced fibre density, or increased extracellular space.</p>
+          <p>The ENIGMA Schizophrenia DTI Working Group (Kelly et al., Molecular Psychiatry, 2018) found significantly reduced FA in 20 of 25 white matter regions in schizophrenia patients compared to controls, with the strongest effects (Cohen's d ~0.37–0.42) in the anterior corona radiata and corpus callosum. "gFA" refers to generalised FA from more advanced diffusion models (HARDI/DSI) that resolve crossing fibres better than standard DTI.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Default Mode Network (DMN) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A set of brain regions that are more active during rest and self-referential thought than during externally-directed tasks. Key DMN nodes include the medial prefrontal cortex, posterior cingulate cortex/precuneus, and angular gyri. The DMN was first comprehensively described by Raichle et al. (PNAS, 2001).</p>
+          <p>The DMN is consistently hypoconnected in schizophrenia — DMN regions that should show correlated activity show weaker correlations than in healthy controls. The DMN overlaps with several rich-club hub regions, so its disruption may partly reflect the broader hub vulnerability in schizophrenia.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Resting-State Networks (RSNs) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The brain is not passive during rest. Even with no external task, consistent patterns of coordinated activity emerge — reproducible across individuals and scanning sessions. These intrinsic resting-state networks include the default mode network, frontoparietal (central executive) network, salience network, somatomotor network, dorsal attention network, and visual network.</p>
+          <p>RSNs emerge from resting-state fMRI using methods like independent component analysis (ICA) or seed-based correlation. They are thought to reflect the brain's intrinsic functional architecture — shaped by, but not identical to, the underlying structural connectivity.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">E/I Balance (Excitation/Inhibition) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The balance between excitatory neurotransmission (mainly glutamate, via AMPA and NMDA receptors) and inhibitory neurotransmission (mainly GABA) in a brain region. Normal neural computation depends on finely tuned E/I balance — disruption in either direction causes problems.</p>
+          <p>In schizophrenia, elevated E/I ratio (shifted towards excess excitation) is hypothesised in several regions. Using the Dynamic Mean Field model, researchers can estimate E/I ratios at each brain region by fitting the model to an individual patient's FC data. Recent computational modelling has shown that elevated E/I balance parameters correlate with hallucination severity in schizophrenia patients, providing a mechanistic hypothesis for a core symptom.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 5 ===================== -->
+  <section class="section reveal">
+    <h2>Statistical &amp; Methodological Terms</h2>
+    <div class="glossary-grid">
+
+      <div class="glossary-item">
+        <div class="glossary-term">Network-Based Statistic (NBS) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A statistical method for identifying which specific connections (edges) differ between groups, while controlling for multiple comparisons across the tens of thousands of possible connections in a brain network. Introduced by Zalesky, Fornito, and Bullmore (NeuroImage, 2010).</p>
+          <p>The procedure: (1) compute a t-test at every edge comparing groups; (2) threshold these t-statistics at a chosen value; (3) find connected components (clusters) of supra-threshold edges; (4) compare component sizes to a null distribution generated by permuting group labels. A component is significant if its size is larger than 95% of the null distribution. Analogous to cluster-based thresholding in voxel-wise fMRI analysis, but operating on the network's edges rather than the brain's voxels.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Connectome-Based Predictive Modelling (CPM) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A framework for building predictive models of behaviour or clinical variables from functional connectivity data, standardised by Shen et al. (Nature Protocols, 2017). The basic procedure: (1) correlate each FC edge with the behavioural variable of interest; (2) select edges that are significantly correlated (positive and negative separately); (3) sum edge weights within each selected set to form a "connectivity profile" for each subject; (4) predict the behaviour as a linear function of this profile using leave-one-out or k-fold cross-validation.</p>
+          <p>CPM avoids overfitting by using cross-validation and has been applied to predict cognitive ability, attention, psychiatric symptoms, and more from fMRI data.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">Virtual Lesion / In Silico Lesion <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A computational experiment in which a node or edge is removed from a structural connectome, and the consequences are measured — either by recomputing graph metrics (how does efficiency change?) or by running a biophysical model on the damaged network (how does simulated FC change?).</p>
+          <p>Virtual lesion experiments allow systematic exploration of which parts of the network are most critical, without any of the ethical, practical, or interpretive complications of real brain damage. Alstott et al. (PLoS Computational Biology, 2009) showed that lesioning midline cortex and temporo-parietal junction produced the most distributed changes in simulated FC, while sensory/motor lesions had localised effects — validating hub vulnerability in silico.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item">
+        <div class="glossary-term">KS Statistic (Kolmogorov–Smirnov) <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>A non-parametric test for whether two distributions are significantly different. In the context of generative network models, the KS statistic is used to compare the distributions of graph properties (degree distribution, clustering coefficient distribution, betweenness centrality distribution, edge-length distribution) between the synthetic network produced by the model and the real empirical network.</p>
+          <p>The energy function used to evaluate model quality is typically: <code>E = max(KS_degree, KS_clustering, KS_betweenness, KS_edge-length)</code>. Models with lower E better reproduce the statistical properties of real brains. The matching-index model consistently achieves the lowest E across independent datasets.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="page-nav-row">
+    <a href="../index.html" class="page-nav-btn">
+      <span class="nav-dir">← Back</span>
+      <span class="nav-title">Home</span>
+    </a>
+    <a href="timeline.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">History &amp; Timeline</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

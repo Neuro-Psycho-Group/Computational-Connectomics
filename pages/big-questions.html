@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Big Questions — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>The Big Questions</h1>
+  <p class="subtitle">How the field organises itself around nested research problems</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span>
+    The Big Questions
+  </nav>
+
+  <p style="font-size:1.05rem; color:var(--ink-secondary); margin-bottom:2rem;" class="reveal">Computational connectomics is not one question but a nested hierarchy of them. Each level depends on the one above, and progress on any level advances all the others. Here is how the research landscape is organised.</p>
+
+  <!-- Q1 -->
+  <section class="section reveal">
+    <h2>Question 1: The Structure–Function Problem</h2>
+    <span class="tag rust">Core Problem</span>
+    <span class="tag teal">SC–FC Coupling</span>
+
+    <p style="margin-top:1rem;"><strong>How does the brain's physical wiring constrain and generate the rich dynamics we measure with fMRI?</strong></p>
+
+    <p>Structure doesn't deterministically dictate function. Structurally similar brains can produce different functional connectivity patterns. Regions with no direct structural connection can be functionally correlated (because they receive common input from other regions). Yet structure clearly matters: remove key white matter tracts and function degrades in predictable ways.</p>
+
+    <p>The relationship follows a <strong>cortical hierarchy</strong> that Fotiadis et al. (Nature Reviews Neuroscience, 2024) characterised comprehensively: SC–FC coupling is <em>strongest</em> in primary sensory and motor regions (where the brain's function is tightly linked to its wiring — you need the visual cortex to see), and <em>weakest</em> in higher association cortex (prefrontal, default mode). This means higher-order areas are less "enslaved" to their anatomical wiring, enabling the flexible cognition that defines human thought.</p>
+
+    <div class="callout callout-key">
+      <p><strong>Why this matters:</strong> If you measure SC–FC coupling changes in a patient group, you're measuring whether their brain's dynamics have become more or less constrained by their structural architecture. In schizophrenia, the pattern is complex: coupling <em>decreases</em> in early illness (active disruption) but <em>increases</em> in chronic illness (the brain becomes rigidly locked into remaining structure).</p>
+    </div>
+
+    <div class="card card-accent teal" style="margin-top:1.5rem;">
+      <h4>Key Paper</h4>
+      <p>Fotiadis, Cieslak, He et al. "Structure–function coupling in macroscale human brain networks." <em>Nature Reviews Neuroscience</em>, 2024. — Comprehensive synthesis showing the SC–FC coupling gradient and its relevance to development, aging, and disease.</p>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="section reveal">
+    <h2>Question 2: How Does Information Actually Flow?</h2>
+    <span class="tag rust">Communication Models</span>
+    <span class="tag gold">Propagation</span>
+
+    <p style="margin-top:1rem;"><strong>Do brain signals travel via shortest paths, or do they use more complex routing strategies?</strong></p>
+
+    <p>For decades, neuroscience borrowed the "shortest path" assumption from telecommunications: signals travel the most efficient route between source and destination. But this assumes global knowledge of the network — neurons don't know the overall topology. Seguin, Sporns, and Zalesky (Nature Reviews Neuroscience, 2023) surveyed the alternatives:</p>
+
+    <div class="card-grid" style="margin:1.5rem 0;">
+      <div class="card card-accent">
+        <h4>Shortest Path</h4>
+        <p>Signal routes via the minimum-cost path. Computationally efficient for analysis, but biologically implausible — requires global network knowledge.</p>
+      </div>
+      <div class="card card-accent teal">
+        <h4>Diffusion / Random Walk</h4>
+        <p>Signal spreads stochastically along connections, weighted by connection strength. Biologically plausible, captures spreading dynamics of neurophysiological processes.</p>
+      </div>
+      <div class="card card-accent gold">
+        <h4>Navigation / Greedy Routing</h4>
+        <p>Signal always steps toward the destination using only local geometric information (Euclidean distance). No global knowledge required — can reach target in sub-optimal but realistic paths.</p>
+      </div>
+      <div class="card card-accent plum">
+        <h4>Multi-Path / Communicability</h4>
+        <p>Considers all possible paths (not just shortest), weighted by their length. Captures the distributed, parallel nature of neural signalling.</p>
+      </div>
+    </div>
+
+    <p>Crucially, Seguin et al. (Neuron, 2023) <em>validated</em> these models empirically: communication dynamics on structural connectivity could predict how electrical stimulation propagates through cortex at millisecond timescales. This was a major advance — showing that abstract graph-theoretic communication models map onto real measured neural propagation.</p>
+  </section>
+
+  <!-- Q3 -->
+  <section class="section reveal">
+    <h2>Question 3: Can We Build Personalised Brain Models?</h2>
+    <span class="tag rust">Virtual Brain Twins</span>
+    <span class="tag teal">Clinical Translation</span>
+
+    <p style="margin-top:1rem;"><strong>Can we build a computational model of an individual patient's brain — their own structural connectivity as the "wiring" — that predicts their specific functional and clinical characteristics?</strong></p>
+
+    <p>The "virtual brain twin" concept (Wang et al., National Science Review, 2024) aims to do exactly this: take an individual's imaging data, build a personalised biophysical model, and use it to predict responses to interventions. The first clinical proof of concept came from epilepsy:</p>
+
+    <p>Jirsa, Wang, Triebkorn et al. (Lancet Neurology, 2023) demonstrated that patient-specific virtual brain models built from individual DTI and fMRI data could retrospectively identify epileptogenic zones (the brain regions generating seizures) and predict whether surgical resection would be successful — a prediction that could directly guide treatment decisions. This was not a toy demonstration: it used real clinical data and was validated against surgical outcomes.</p>
+
+    <div class="callout callout-key">
+      <p><strong>The pipeline:</strong> Patient's DTI → personalised structural connectivity matrix → biophysical model (DMF or Wilson–Cowan) → simulate seizure dynamics → identify regions where simulated seizures originate → compare to surgical targets → predict outcome.</p>
+    </div>
+
+    <p>Applications are now extending beyond epilepsy. Wang et al. (2024) describe virtual brain twin frameworks for Alzheimer's disease, Parkinson's disease, and psychiatric disorders including schizophrenia — where fitting excitation/inhibition parameters to patient FC data can estimate region-specific synaptic abnormalities.</p>
+  </section>
+
+  <!-- Q4 -->
+  <section class="section reveal">
+    <h2>Question 4: What Governs Hierarchical Brain Organisation?</h2>
+    <span class="tag gold">Thermodynamics</span>
+    <span class="tag plum">Consciousness</span>
+
+    <p style="margin-top:1rem;"><strong>Can thermodynamic principles — entropy, irreversibility, the "arrow of time" — describe the brain's hierarchical dynamics?</strong></p>
+
+    <p>Kringelbach, Sanz Perl, and Deco (Trends in Cognitive Sciences, 2024) proposed a framework where the brain's functional hierarchy can be quantified through <strong>temporal asymmetry</strong>: the degree to which forward-in-time and backward-in-time representations of brain dynamics are distinguishable. A fully reversible process (one in thermal equilibrium) looks the same forwards and backwards. A living brain, far from equilibrium, has an "arrow of time" — its dynamics are irreversible.</p>
+
+    <p>The strength of this arrow-of-time signal changes systematically:</p>
+
+    <ul style="margin: 1rem 0 1rem 1.5rem; color:var(--ink-secondary);">
+      <li>It is strong in conscious wakefulness</li>
+      <li>It weakens in deep anaesthesia and disorders of consciousness (vegetative state)</li>
+      <li>It changes predictably under drugs (psychedelics increase it; sedatives decrease it)</li>
+      <li>It is altered in psychiatric disorders including schizophrenia</li>
+    </ul>
+
+    <p>This framework connects abstract thermodynamics to measurable clinical differences, and to the computational question of how much "information processing" a brain is doing — processing requires departure from equilibrium.</p>
+
+    <div class="card card-accent sage" style="margin-top:1rem;">
+      <h4>Practical Application</h4>
+      <p>Dagnino et al. (PLoS Computational Biology, 2024) used in-silico perturbations of whole-brain models to predict which brain stimulation strategies could force a transition from coma toward consciousness — directly connecting this theoretical framework to potential clinical interventions.</p>
+    </div>
+  </section>
+
+  <!-- Q5 -->
+  <section class="section reveal">
+    <h2>Question 5: How Do Brain Networks Reorganise After Damage?</h2>
+    <span class="tag rust">Plasticity</span>
+    <span class="tag teal">Stroke / Lesion</span>
+
+    <p style="margin-top:1rem;"><strong>If we know a patient's lesion location and the healthy brain's computational organisation, can we predict their specific post-stroke or post-injury functional connectivity pattern?</strong></p>
+
+    <p>This is both scientifically important (understanding the constraints on neural reorganisation) and clinically valuable (predicting recovery trajectories without waiting to measure them). Idesis et al. (Brain Communications, 2024) showed that whole-brain models trained on healthy subjects, when given a patient's specific lesion profile as an input, can predict patient-specific functional connectivity alterations after stroke.</p>
+
+    <p>The approach: (1) train a biophysical whole-brain model on healthy SC–FC relationships; (2) introduce the patient's lesion by removing or reducing the model's connections at the damaged locations; (3) re-run the model to produce predicted post-lesion FC; (4) compare to the patient's actual measured FC. The model predictions correlated significantly with real post-stroke FC patterns, suggesting that much of post-stroke functional reorganisation is a passive consequence of structural disconnection, predictable from the initial damage and the healthy network's dynamics.</p>
+  </section>
+
+  <!-- Q6 - Synthesis -->
+  <section class="section reveal">
+    <h2>How These Questions Fit Together</h2>
+
+    <p>These are not isolated research silos — they form a logical chain:</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-title">SC constrains FC (Q1)</p>
+        <p class="timeline-desc">The brain's physical wiring shapes its functional dynamics. The strength of this constraint varies across the cortical hierarchy.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-title">SC routes information flow (Q2)</p>
+        <p class="timeline-desc">The specific wiring determines the routes and patterns of neural communication. Graph-theoretic communication models predict measurable propagation.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-title">Biophysical models simulate SC → FC (Q3)</p>
+        <p class="timeline-desc">Given an individual's SC, computational models predict their expected FC. Deviations from prediction reveal where pathology is operating.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-title">Thermodynamic measures quantify hierarchy (Q4)</p>
+        <p class="timeline-desc">The brain's departure from equilibrium — its irreversibility — indexes the richness of its computational hierarchy. Disease and drugs alter this systematically.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-plum); box-shadow:0 0 0 2px var(--accent-plum)"></div>
+        <p class="timeline-title">Models predict reorganisation (Q5)</p>
+        <p class="timeline-desc">Lesion the model (as in disease) and re-simulate to predict the new functional state — enabling clinically actionable predictions without waiting to measure them.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-nav-row">
+    <a href="timeline.html" class="page-nav-btn">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">History &amp; Timeline</span>
+    </a>
+    <a href="schizophrenia.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">Schizophrenia as Test Case</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

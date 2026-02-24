@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History & Timeline — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>History &amp; Timeline</h1>
+  <p class="subtitle">From Cajal's drawings to petabyte-scale electron microscopy — the milestones that built the field</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span>
+    History &amp; Timeline
+  </nav>
+
+  <div class="callout callout-info reveal">
+    <p>Computational connectomics is young — the word "connectome" was only coined in 2005 — but its roots extend to the earliest systematic studies of neurons. Understanding the history helps make sense of why current methods look the way they do.</p>
+  </div>
+
+  <!-- ERA 1 -->
+  <section class="section reveal">
+    <h2>Era I: Foundations of Neural Anatomy (1880s–1960s)</h2>
+    <p>Before researchers could map connections, they needed to understand that individual, discrete neurons were the units of the nervous system.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">1873</p>
+        <p class="timeline-title">Golgi Stain — Making Neurons Visible</p>
+        <p class="timeline-desc">Camillo Golgi developed a silver-staining technique that revealed the full morphology of individual neurons under the microscope. This enabled, for the first time, detailed drawings of neural structure. Golgi himself believed in the "reticular theory" — that neurons formed a continuous net. He was wrong, but his method was indispensable.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">1888–1891</p>
+        <p class="timeline-title">Cajal's Neuron Doctrine</p>
+        <p class="timeline-desc">Santiago Ramón y Cajal used Golgi's stain to produce extraordinarily detailed drawings of neural circuits and established that the nervous system consists of discrete individual cells — neurons — with specialised receiving ends (dendrites) and sending ends (axons). This "neuron doctrine" was the conceptual foundation for all subsequent connectivity research. Cajal won the Nobel Prize in 1906, sharing it with Golgi.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-year">1949</p>
+        <p class="timeline-title">Hebb's Rule — How Connections Strengthen</p>
+        <p class="timeline-desc">Donald Hebb proposed that when two neurons fire together repeatedly, the connection between them is strengthened: "neurons that fire together, wire together." This principle underpins modern theories of learning, memory, and the dysconnection hypothesis of schizophrenia (which implicates NMDA receptor-mediated Hebbian plasticity going wrong).</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">1953–1969</p>
+        <p class="timeline-title">White Matter Tractography Precursors</p>
+        <p class="timeline-desc">Classical neuroanatomists used post-mortem dissection and axonal tracing techniques (injecting tracers that travelled along axons) to map major white matter pathways. The corpus callosum, arcuate fasciculus, uncinate fasciculus, and other major tracts were catalogued. These classic maps form the anatomical baseline against which modern MRI tractography is validated.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ERA 2 -->
+  <section class="section reveal">
+    <h2>Era II: Systems Neuroscience &amp; Early MRI (1970s–1990s)</h2>
+    <p>The development of neuroimaging transformed neuroscience from anatomy to function measured in living humans.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-year">1971</p>
+        <p class="timeline-title">First MRI Scan</p>
+        <p class="timeline-desc">Raymond Damadian demonstrated that tumorous and normal tissue could be distinguished by MRI. The first human MRI image was produced in 1977. MRI would ultimately revolutionise connectomics research by enabling non-invasive, in-vivo mapping of brain anatomy in living subjects.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">1986</p>
+        <p class="timeline-title"><em>C. elegans</em> Connectome — First Complete Wiring Diagram</p>
+        <p class="timeline-desc">White, Southgate, Thomson, and Brenner (Philosophical Transactions of the Royal Society, 1986) published the complete neural connectivity map of the roundworm <em>Caenorhabditis elegans</em>: 302 neurons and 7,000 synaptic connections. This remains the first and for decades the only complete connectome of a nervous system. It demonstrated that complete connectomes were achievable and scientifically valuable.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">1990</p>
+        <p class="timeline-title">fMRI — Measuring Brain Activity Non-Invasively</p>
+        <p class="timeline-desc">Seiji Ogawa demonstrated the BOLD (Blood-Oxygen-Level-Dependent) effect in MRI, which Ogawa and others rapidly developed into functional MRI. The first human fMRI studies appeared in 1992. fMRI would become the primary tool for measuring functional connectivity in humans.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-year">1994–1995</p>
+        <p class="timeline-title">Diffusion Tensor Imaging (DTI)</p>
+        <p class="timeline-desc">Basser, Mattiello, and LeBihan developed DTI, which measures the directional diffusion of water to infer fibre tract direction. This was the critical breakthrough enabling non-invasive mapping of white matter tracts in living humans — the structural connectivity that defines the SC matrix.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">1995</p>
+        <p class="timeline-title">Resting-State fMRI Networks Discovered</p>
+        <p class="timeline-desc">Biswal, Yetkin, Haughton, and Hyde (Magnetic Resonance in Medicine, 1995) showed that low-frequency fluctuations in the BOLD signal were strongly correlated between left and right motor cortices — even during rest with no movement. This revealed that the brain maintains coherent intrinsic networks independent of task, founding the field of resting-state fMRI and functional connectivity analysis.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ERA 3 -->
+  <section class="section reveal">
+    <h2>Era III: Network Neuroscience is Born (2000s)</h2>
+    <p>A conceptual revolution: the brain as a complex network amenable to graph-theoretic analysis.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-year">1998</p>
+        <p class="timeline-title">Small-World Networks — Watts &amp; Strogatz</p>
+        <p class="timeline-desc">Duncan Watts and Steven Strogatz (Nature, 1998) formalised the concept of small-world networks — combining high local clustering with short global path lengths — and showed that this topology appears across many real networks. Follow-up work quickly showed that brain networks share this property, launching the application of graph theory to neuroscience.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2001</p>
+        <p class="timeline-title">Default Mode Network Described</p>
+        <p class="timeline-desc">Raichle, MacLeod, Snyder, Powers, Gusnard, and Shulman (PNAS, 2001) characterised the default mode network — a set of regions consistently <em>more</em> active at rest than during externally directed tasks. The DMN became a major focus of resting-state fMRI research and a consistent locus of functional connectivity disruption in schizophrenia.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">2004</p>
+        <p class="timeline-title">Scale-Free Brain Networks</p>
+        <p class="timeline-desc">Eguiluz, Chialvo, Cecchi, Baliki, and Apkarian (Physical Review Letters, 2004) showed that fMRI functional connectivity networks exhibited scale-free degree distributions (a small number of highly connected hubs, many weakly connected nodes), consistent with the power-law distributions seen in other complex networks. This reinforced the importance of hub nodes in brain network organisation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-year">2005</p>
+        <p class="timeline-title">"Connectome" Coined — Sporns &amp; Hagmann</p>
+        <p class="timeline-desc">Olaf Sporns, Giulio Tononi, and Rolf Kötter (PLoS Computational Biology, 2005) and Patric Hagmann (PhD thesis, 2005) independently coined the term "connectome" to describe the complete structural connectivity map of the brain, drawing analogy to the genome. Sporns et al.'s paper explicitly called for a systematic Human Connectome Project.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2008</p>
+        <p class="timeline-title">Hagmann et al. — First High-Resolution Human Connectome</p>
+        <p class="timeline-desc">Patric Hagmann and colleagues (PLoS Biology, 2008) published the first high-resolution diffusion spectrum imaging (DSI) based structural connectivity map of the human cerebral cortex, revealing a dense structural core of highly connected hub regions in posterior medial cortex. This "structural core" — a precursor to the rich club concept — became foundational. The DSI connectivity matrix from this paper was used in many subsequent Kuramoto model studies.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ERA 4 -->
+  <section class="section reveal">
+    <h2>Era IV: Computational Connectomics Matures (2010s)</h2>
+    <p>Models link structure to function; large-scale collaborations produce definitive empirical findings.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-year">2010</p>
+        <p class="timeline-title">Human Connectome Project Launched</p>
+        <p class="timeline-desc">The NIH-funded Human Connectome Project (HCP) began collecting high-quality diffusion and functional MRI from 1,200 healthy young adults using a custom-built 3 Tesla scanner with 10× higher gradient strength than standard clinical MRI. HCP data, released publicly, became the standard reference dataset for human connectomics research.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2010</p>
+        <p class="timeline-title">Network-Based Statistic (NBS)</p>
+        <p class="timeline-desc">Zalesky, Fornito, and Bullmore (NeuroImage, 2010) introduced the NBS, solving the multiple comparisons problem for connectivity matrix analyses. The founding paper used NBS to identify a fronto-temporal dysconnected subnetwork in schizophrenia that standard correction missed — making it the method of choice for identifying altered subnetworks in disease.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">2011</p>
+        <p class="timeline-title">Kuramoto Model Applied to Brain FC</p>
+        <p class="timeline-desc">Cabral, Hugues, Sporns, and Deco (NeuroImage, 2011) demonstrated that the Kuramoto model of coupled phase oscillators, when driven by the Hagmann et al. structural connectivity matrix, could reproduce empirical resting-state FC patterns at the "metastable" coupling regime. This established the standard pipeline for whole-brain oscillator modelling.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-year">2012</p>
+        <p class="timeline-title">Rich Club Organisation in Human Brain</p>
+        <p class="timeline-desc">van den Heuvel and Sporns (Journal of Neuroscience, 2011, extended in subsequent work) demonstrated that human structural connectomes exhibit rich club organisation — high-degree hub nodes are more densely interconnected with each other than expected by chance. The rich club backbone was identified as a critical substrate for global brain communication.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2013</p>
+        <p class="timeline-title">Rich Club Disruption in Schizophrenia</p>
+        <p class="timeline-desc">van den Heuvel, Sporns, Collin et al. (JAMA Psychiatry, 2013) showed that schizophrenia selectively disrupts rich club connections — the dense interconnections among hub regions — while peripheral connections are relatively spared. This "hub vulnerability" finding explained why diffuse functional disruption arises from relatively focused structural damage.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">2015</p>
+        <p class="timeline-title">Brain Fingerprinting — FC is Individual</p>
+        <p class="timeline-desc">Finn, Shen, Scheinost et al. (Nature Neuroscience, 2015) showed that an individual's functional connectivity "fingerprint" could identify them out of a pool of subjects with ~93% accuracy across different scanning sessions and tasks, with the frontoparietal network being most distinctive. This demonstrated the potential of FC for individual-level prediction and diagnosis.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-year">2016</p>
+        <p class="timeline-title">Generative Models for Structural Connectomes</p>
+        <p class="timeline-desc">Betzel, Avena-Koenigsberger, Goñi et al. (NeuroImage, 2016) systematically evaluated 13 generative network models across three independent datasets, finding that the distance-plus-matching-index model best reproduced human structural connectome statistics. This provided a computational framework for asking what developmental rules produce the brain's wiring.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2018</p>
+        <p class="timeline-title">ENIGMA Schizophrenia DTI — Largest White Matter Study</p>
+        <p class="timeline-desc">Kelly, Jahanshad, Zalesky et al. (Molecular Psychiatry, 2018) pooled diffusion MRI from 4,322 individuals across 29 sites through the ENIGMA consortium, finding significant white matter microstructure reductions in 20 of 25 white matter regions in schizophrenia. The anterior corona radiata and corpus callosum showed the strongest effects (Cohen's d ~0.37–0.42).</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ERA 5 -->
+  <section class="section reveal">
+    <h2>Era V: Clinical Translation &amp; Synaptic Resolution (2020s)</h2>
+    <p>Virtual brain models enter clinical trials; electron microscopy achieves complete organism connectomes.</p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">2020</p>
+        <p class="timeline-title">SC–FC Coupling Gradient Formalised</p>
+        <p class="timeline-desc">Baum, Cui, Roalf et al. (PNAS, 2020) established the canonical framework showing that SC–FC coupling follows a unimodal-to-transmodal cortical gradient — highest in sensory/motor cortex, lowest in prefrontal and default mode regions — and that coupling in transmodal cortex increases during adolescence, mediating improvements in executive function.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-year">2021</p>
+        <p class="timeline-title">Generative Models in Schizophrenia</p>
+        <p class="timeline-desc">Zhang, Braun, Harneit et al. (NeuroImage, 2021) applied generative network models to schizophrenia, showing that the same matching-index model best described structural connectomes across patients, controls, and unaffected relatives, but that patients showed significantly weaker spatial and topological wiring parameters — and these parameters correlated with polygenic risk scores for schizophrenia.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2023</p>
+        <p class="timeline-title">Virtual Brain for Epilepsy Surgery — Clinical Proof of Concept</p>
+        <p class="timeline-desc">Jirsa, Wang, Triebkorn et al. (Lancet Neurology, 2023) demonstrated that patient-specific virtual brain models could retrospectively identify epileptogenic zones and predict surgical outcomes. This was the first clinical demonstration of the "digital twin" paradigm — personalised computational brain models with direct clinical utility.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-year">2024</p>
+        <p class="timeline-title">Complete Adult Fly Brain Connectome (FlyWire)</p>
+        <p class="timeline-desc">The FlyWire Consortium (Dorkenwald, Matsliah, Sterling, Schlegel et al., Nature, 2024) published the complete adult <em>Drosophila</em> brain connectome: 139,255 neurons and 54.5 million synapses. The first whole-brain connectome of an organism with a complex nervous system. Lin et al. (Nature, 2024) showed this connectome exhibits rich club organisation, validating hub theory in complete synaptic-resolution data.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-plum); box-shadow:0 0 0 2px var(--accent-plum)"></div>
+        <p class="timeline-year">2024</p>
+        <p class="timeline-title">1 mm³ of Human Cortex Reconstructed</p>
+        <p class="timeline-desc">Shapson-Coe, Januszewski et al. (Science, 2024) published a nanoscale electron microscopy reconstruction of 1 mm³ of human temporal cortex: 57,000 cells, 150 million synapses, 1.4 petabytes of data. Previously unknown structures were discovered including rare multisynaptic axons. Electron microscopy connectomics was named Nature Methods' Method of the Year 2025.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-year">2024–2025</p>
+        <p class="timeline-title">Virtual Brain Twins &amp; Network Control Theory</p>
+        <p class="timeline-desc">Wang et al. (National Science Review, 2024) formalised the "virtual brain twin" framework for personalised brain modelling across multiple disorders. Parkes, Tiego, Aquino et al. (Nature Protocols, 2024) standardised network control theory tools for computing brain state transition energies. Both approaches are now being applied to schizophrenia, depression, and disorders of consciousness.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="page-nav-row">
+    <a href="glossary.html" class="page-nav-btn">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Glossary</span>
+    </a>
+    <a href="big-questions.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">The Big Questions</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

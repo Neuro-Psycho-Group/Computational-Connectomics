@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2025 Frontier — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>The 2025 Frontier</h1>
+  <p class="subtitle">Developments reshaping computational connectomics — 2022 through 2025</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span>
+    Frontier 2025
+  </nav>
+
+  <div class="callout callout-info reveal">
+    <p>The field is moving faster than almost any preceding period in neuroscience. Complete organism connectomes have arrived at synaptic resolution; virtual brain models have entered clinical trials; new theoretical frameworks are providing principled tools for questions that seemed intractable five years ago.</p>
+  </div>
+
+  <!-- Development 1 -->
+  <section class="section reveal">
+    <h2>1. Complete Organism Connectomes at Synaptic Resolution</h2>
+    <span class="tag rust">FlyWire</span>
+    <span class="tag teal">Electron Microscopy</span>
+
+    <p>For most of the history of connectomics, complete synaptic-resolution maps existed only for <em>C. elegans</em> (302 neurons, 1986) and the larval fly (2021). In 2024, two landmark publications fundamentally changed the scale of what is available.</p>
+
+    <div class="card-grid" style="margin:1.5rem 0;">
+      <div class="card card-accent">
+        <h4>FlyWire: Complete Adult <em>Drosophila</em> Brain</h4>
+        <p>The FlyWire Consortium (Dorkenwald, Matsliah, Sterling, Schlegel et al., <em>Nature</em>, 2024) published the complete adult <em>Drosophila melanogaster</em> brain connectome: <strong>139,255 neurons</strong> and <strong>54.5 million synapses</strong>. This was achieved using large-scale electron microscopy and a proofreading platform that enabled hundreds of researchers worldwide to jointly verify neural reconstructions.</p>
+        <p>Lin et al. (<em>Nature</em>, 2024) analysed this connectome and found that 30% of fly neurons form a rich club — a highly interconnected hub backbone. This is the first validation of rich club organisation in a complete, synaptic-resolution connectome of an organism with a complex nervous system, confirming what had been inferred from partial human data.</p>
+      </div>
+      <div class="card card-accent teal">
+        <h4>1 mm³ of Human Cortex</h4>
+        <p>Shapson-Coe, Januszewski et al. (<em>Science</em>, 2024) reconstructed a 1 cubic millimetre piece of human temporal cortex at nanoscale resolution: <strong>57,000 cells, 150 million synapses, 1.4 petabytes of data</strong>.</p>
+        <p>Previously unknown structures were discovered — including rare neurons contacted by dozens of synapses from the same pre-synaptic axon (multi-synaptic connections), and a range of previously uncharacterised cellular morphologies. This dataset is now publicly available and represents the most detailed map of human cortical tissue ever produced.</p>
+        <p>Electron microscopy connectomics was named <strong>Nature Methods' Method of the Year 2025</strong>.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><strong>Why this matters for macro-scale research:</strong> Complete synaptic-resolution data allows researchers to test whether principles inferred from MRI-based macro-scale connectomics (rich club organisation, hub vulnerability, modular structure) are actually present at the cellular level — and to discover new principles that are invisible at the coarser resolution of diffusion MRI.</p>
+    </div>
+  </section>
+
+  <!-- Development 2 -->
+  <section class="section reveal">
+    <h2>2. Virtual Brain Twins Entering Clinical Trials</h2>
+    <span class="tag gold">Clinical Translation</span>
+    <span class="tag plum">Epilepsy Surgery</span>
+
+    <p>The concept of a "virtual brain twin" — a personalised computational model built from an individual patient's imaging data — has moved from theoretical proposal to clinical proof of concept.</p>
+
+    <p>The Virtual Brain platform (developed primarily by Viktor Jirsa's group at Aix-Marseille University) now has <strong>ongoing clinical trials for epilepsy surgery planning</strong>. The validated workflow: patient's DTI and fMRI → personalised SC matrix → fitted biophysical model → simulate seizure dynamics → identify probable epileptogenic zones → predict surgical outcomes.</p>
+
+    <p>Jirsa et al. (Lancet Neurology, 2023) demonstrated retrospective validation: the model correctly identified the actual epileptogenic zones and predicted whether surgery would be successful in a significant fraction of cases — a prediction that current clinical practice cannot reliably make without invasive intracranial EEG recordings that carry real procedural risk.</p>
+
+    <p>Wang et al. (Nature Computational Science, 2025) extended this to using <strong>stimulation-induced seizures</strong> (during pre-surgical assessment) to estimate epileptogenic networks non-invasively, potentially reducing or replacing invasive intracranial monitoring in carefully selected patients.</p>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">Applications Beyond Epilepsy</h3>
+    <p>Wang et al. (National Science Review, 2024) formalised the virtual brain twin framework across multiple disorders:</p>
+    <ul style="margin: 1rem 0 1rem 1.5rem; color:var(--ink-secondary);">
+      <li><strong>Alzheimer's disease:</strong> modelling tau propagation through the connectome to predict spread patterns</li>
+      <li><strong>Parkinson's disease:</strong> modelling basal ganglia–cortical circuit disruption</li>
+      <li><strong>Schizophrenia:</strong> fitting E/I balance parameters to patient FC to estimate region-specific synaptic abnormalities</li>
+      <li><strong>Disorders of consciousness:</strong> using in-silico perturbations to predict which brain stimulation strategies could force transitions toward consciousness (Dagnino et al., PLoS Computational Biology, 2024)</li>
+    </ul>
+  </section>
+
+  <!-- Development 3 -->
+  <section class="section reveal">
+    <h2>3. Network Control Theory</h2>
+    <span class="tag rust">State Transitions</span>
+    <span class="tag teal">Brain Stimulation</span>
+
+    <p>Network control theory is a framework borrowed from engineering that allows researchers to compute the <strong>energy cost of transitioning between brain states</strong> — treating the brain's activity as a dynamical system that can be steered by inputs (whether natural or from brain stimulation).</p>
+
+    <p>Given a structural connectome SC and a linear dynamical model (A = SC), the theory computes:</p>
+
+    <div class="formula-box">
+      <span class="formula">Average Controllability(i) = trace(Σ Aᵗ · e<sub>i</sub>eᵢᵀ · (Aᵀ)ᵗ)</span>
+      <p class="formula-caption">This quantifies how easily node i can steer the brain into many different nearby states (average controllability — hub nodes tend to have high values) versus a few energy-expensive distant states (modal controllability — nodes with low degree tend to have high values). Parkes, Tiego, Aquino et al. (Nature Protocols, 2024) standardised the computational tools for this approach.</p>
+    </div>
+
+    <p>Applications include:</p>
+    <ul style="margin: 1rem 0 1rem 1.5rem; color:var(--ink-secondary);">
+      <li>Identifying optimal brain stimulation targets for treatment of depression, schizophrenia, and OCD</li>
+      <li>Understanding why different psychiatric conditions require different amounts of "energy" to transition into normal functional brain states</li>
+      <li>Predicting individual differences in treatment response from pre-treatment connectomes</li>
+    </ul>
+  </section>
+
+  <!-- Development 4 -->
+  <section class="section reveal">
+    <h2>4. Higher-Order Connectomics</h2>
+    <span class="tag gold">Beyond Pairwise</span>
+    <span class="tag sage">Hypergraphs</span>
+
+    <p>Traditional connectomics treats brain connectivity as a set of <em>pairwise</em> relationships — each edge connects exactly two nodes. But neural systems may involve coordinated interactions among three or more regions simultaneously — higher-order interactions that are invisible in pairwise connectivity matrices.</p>
+
+    <p>Battiston et al. (Nature Communications, 2024) demonstrated that accounting for group interactions beyond pairwise connections — using hypergraph representations where a single "hyperedge" can connect three or more nodes — substantially enhances:</p>
+    <ul style="margin: 1rem 0 1rem 1.5rem; color:var(--ink-secondary);">
+      <li><strong>Task decoding</strong> accuracy (predicting what cognitive task a person is performing from their brain activity)</li>
+      <li><strong>Individual identification</strong> (fingerprinting) accuracy</li>
+    </ul>
+
+    <p>This suggests that a significant portion of brain network organisation — potentially including what goes wrong in psychiatric disorders — involves coordinated multi-region dynamics that are fundamentally not captured by standard pairwise FC matrices. This is an emerging area, and the computational tools and interpretive frameworks are still developing rapidly.</p>
+  </section>
+
+  <!-- Development 5 -->
+  <section class="section reveal">
+    <h2>5. The Thermodynamics-of-Mind Framework</h2>
+    <span class="tag plum">Arrow of Time</span>
+    <span class="tag rust">Hierarchical Dynamics</span>
+
+    <p>Kringelbach, Sanz Perl, and Deco (Trends in Cognitive Sciences, 2024) proposed using the thermodynamic concept of <strong>temporal irreversibility</strong> — the "arrow of time" — to quantify the richness of the brain's hierarchical dynamics. Systems far from thermodynamic equilibrium (like living brains) exhibit time-asymmetric dynamics: forward-in-time and backward-in-time dynamics are distinguishable. Systems in equilibrium look the same in both directions.</p>
+
+    <p>The strength of this time-asymmetry can be measured from fMRI data and used as a surrogate for the "non-equilibrium-ness" of brain dynamics — a proxy for the richness of ongoing computation. Measured quantities include:</p>
+    <ul style="margin: 1rem 0 1rem 1.5rem; color:var(--ink-secondary);">
+      <li><strong>Entropy production rate</strong> — estimated from the BOLD signal's joint distribution across time</li>
+      <li><strong>Information cascades</strong> — measuring whether information flows more in one temporal direction than another</li>
+    </ul>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">Application to Schizophrenia (2025)</h3>
+    <p>A thermodynamic framework analysis (Translational Psychiatry, 2025) found <strong>increased hierarchical organisation</strong> at the whole-brain level in schizophrenia, with the increase correlating with negative symptoms and thought disorder. This is unexpected — one might assume schizophrenia's degraded connectivity would reduce rather than increase hierarchical complexity. The finding suggests that certain aspects of schizophrenia may involve not just disruption but pathological reorganisation of hierarchical dynamics.</p>
+  </section>
+
+  <!-- Development 6 -->
+  <section class="section reveal">
+    <h2>6. Generative Model Limitations — A Critical Note</h2>
+    <span class="tag teal">Open Problems</span>
+
+    <p>Oldham et al. (Network Neuroscience, 2025) identified a fundamental limitation of current generative network models that deserves attention: while existing models can reproduce the statistical <em>distributions</em> of graph properties (topology — the degree distribution, clustering distribution, etc.), they fail to reproduce the <em>spatial locations</em> of specific features (topography — where exactly the hubs are, which specific regions have high vs. low degree).</p>
+
+    <div class="card-grid" style="margin:1.5rem 0;">
+      <div class="card card-accent teal">
+        <h4>What Models Do Well (Topology)</h4>
+        <p>If you pool all degree values and compare the distribution to the real brain: good match. If you pool all clustering values and compare distributions: good match. The aggregate statistics are reproduced.</p>
+      </div>
+      <div class="card card-accent rust">
+        <h4>What Models Fail At (Topography)</h4>
+        <p>Which specific regions are the hubs? Which parcels are actually highly connected? Models cannot reliably reproduce the spatial map of where high-degree nodes are located. A synthetic brain might have the right number of hubs but in the wrong locations.</p>
+      </div>
+    </div>
+
+    <p>The missing ingredients are likely <strong>developmental heterochronicity</strong> (different brain regions mature at different rates, generating systematic regional differences) and <strong>regional biological variability</strong> (regional differences in cell types, gene expression, cytoarchitecture) — factors that the current distance-plus-topology models do not represent. This points toward the next generation of generative models that incorporate regional biological variation, a direction now being pursued using gene expression atlases and cytoarchitectonic maps.</p>
+  </section>
+
+  <!-- SZ 2025 -->
+  <section class="section reveal">
+    <h2>2024–2025 Schizophrenia-Specific Advances</h2>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        ENIGMA 2024: Largest Schizophrenia Connectome Study <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>The ENIGMA Schizophrenia Working Group's 2024 study (Molecular Psychiatry, 2024) included 2,439 patients and 2,867 controls from 26 international sites. Using <strong>epicentre mapping</strong> — identifying which regions' normal connectivity profiles most closely resemble the pattern of cortical alterations in schizophrenia — the study identified <strong>paralimbic and frontal regions</strong> as the spatial origin points of cortical alterations.</p>
+        <p>Epicentre mapping (borrowed from neurodegeneration research, where it identifies where tau or amyloid pathology likely begins before spreading) provides a spatial anchor for where interventions might be most effective and where the disorder is most fundamental, as opposed to downstream consequences.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        E/I Balance and Hallucination Severity <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Using the Deco–Wang Dynamic Mean Field model, researchers fitted region-specific E/I balance parameters to individual patient FC data. The fitted parameters showed that elevated E/I balance in specific cortical regions correlates significantly with hallucination severity scores — providing a quantitative, mechanistic hypothesis linking synaptic-level pathology to a core positive symptom.</p>
+        <p>This is significant because it moves beyond describing that hallucinations are associated with altered connectivity, to proposing a specific synaptic mechanism (NMDA hypofunction → elevated effective E/I ratio → abnormal regional dynamics → misattribution of internal signals) with quantifiable, patient-specific parameters.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Structural Communication Models Validated <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Seguin et al. (Neuron, 2023) provided the most direct validation to date that communication dynamics computed on structural connectomes correspond to real neural propagation. By analysing intracranial recordings from epilepsy patients who received direct cortical electrical stimulation, they showed that the measured propagation of stimulation effects across the brain could be predicted by communication dynamics (diffusion, navigation, multi-path models) computed on the SC matrix — at millisecond timescales.</p>
+        <p>For schizophrenia research, this means that SC-based communication models are not just descriptive graph metrics but proxies for real neural propagation, giving them greater interpretive validity as potential explanations for functional disruption.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="page-nav-row">
+    <a href="models.html" class="page-nav-btn">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Computational Models</span>
+    </a>
+    <a href="dataset.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">The Lausanne Dataset</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytical Methods — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>Analytical Methods</h1>
+  <p class="subtitle">What researchers actually do with SC and FC data — the coordinated toolkit</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span>
+    Analytical Methods
+  </nav>
+
+  <p class="reveal" style="font-size:1.05rem; color:var(--ink-secondary);">When a researcher obtains structural and functional connectivity matrices from a patient/control dataset, they have a menu of established analytical approaches. These are not isolated techniques — they are a coordinated toolkit where each method answers different questions about the same underlying data.</p>
+
+  <div class="callout callout-info reveal">
+    <p><strong>The data format:</strong> Both SC and FC are represented as N×N matrices, where N is the number of brain regions (nodes) from the chosen parcellation. SC[i,j] = connection strength between regions i and j (fibre count, density, FA, etc.). FC[i,j] = Pearson correlation between BOLD time-series of regions i and j. Most analyses operate on these matrices or subsets of them.</p>
+  </div>
+
+  <section class="section reveal" id="graph-theory">
+    <h2>1. Graph Theory: Measuring Network Architecture</h2>
+    <span class="tag rust">Network Properties</span>
+    <span class="tag gold">Group Comparison</span>
+
+    <p><strong>Question answered:</strong> How does the overall organisation of the brain's network differ between patients and controls?</p>
+
+    <p>The researcher computes scalar summary statistics from each participant's connectivity matrix. These "graph metrics" capture different aspects of network architecture. Standard analysis then compares these metrics between groups using t-tests, permutation tests, or mixed-effects models.</p>
+
+    <div class="callout callout-info reveal" style="margin: 1.5rem 0;">
+      <p><strong>What do "segregation" and "integration" actually mean?</strong></p>
+      <p style="margin-top:0.6rem;">Think of the brain as a network of cities connected by roads. You want two things from a good road network: cities that are <em>locally clustered into regions</em> — so nearby cities have dense local connections enabling specialised local work — and <em>fast highways between distant hubs</em> so any city can reach any other quickly.</p>
+      <p style="margin-top:0.6rem;"><strong>Segregation</strong> is the local clustering. Quantified by the <em>clustering coefficient</em> — for a given brain region, what fraction of its neighbours are also connected to each other? High clustering means regions form tight local modules (visual cortex talking densely within itself, auditory within itself). This is what lets specialised processing happen without interference. In schizophrenia, clustering is reduced: the white matter tracts that densely link nearby regions are less well-organised, so local processing communities are less tightly sealed off. The brain is less "modular."</p>
+      <p style="margin-top:0.6rem;"><strong>Integration</strong> is the global highway system. Quantified by <em>characteristic path length</em> — on average, how many hops does it take to get from any region to any other via white matter? Short path length = efficient cross-brain communication via hub relay stations. In schizophrenia, path length is longer: the rich-club hubs (precuneus, superior frontal, posterior cingulate) are specifically degraded, so information must take more steps to travel across the whole brain.</p>
+      <p style="margin-top:0.6rem;">Crucially, both are reduced simultaneously in schizophrenia — and they can be reduced together because they tap different aspects of network organisation. A healthy brain sits in a "small world" sweet spot: locally clustered <em>and</em> globally efficient. Schizophrenia shifts the connectome away from this optimum in both directions.</p>
+      <p style="margin-top:0.6rem;"><strong>Why does this happen?</strong> Diffuse white matter pathology — not one broken tract, but widespread subtle degradation of myelin and axonal coherence. The rich-club hubs are most vulnerable because they have the longest, most metabolically expensive axons. Oligodendrocyte dysfunction is one of the most replicated post-mortem findings in schizophrenia: OLIG2 expression is reduced, myelin-related genes are among the most differentially expressed. The wiring degrades, locally clustering communities become leakier, long-distance highways thin out. Clinically, this maps roughly onto positive symptoms (poorly filtered signals bubbling up as local processing loses its boundaries) and negative/cognitive symptoms (prefrontal integration failing to modulate the rest of the brain top-down).</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-group="gt" data-panel="gt-global">Global Metrics</button>
+      <button class="tab-btn" data-group="gt" data-panel="gt-local">Local Metrics</button>
+      <button class="tab-btn" data-group="gt" data-panel="gt-findings">SZ Findings</button>
+    </div>
+
+    <div id="gt-global" class="tab-panel active">
+      <div class="card-grid">
+        <div class="card card-accent">
+          <h4>Global Efficiency</h4>
+          <p>Average inverse shortest path length across all node pairs. Measures how efficiently information can theoretically be transmitted across the whole network. Higher = more integrated network.</p>
+        </div>
+        <div class="card card-accent teal">
+          <h4>Characteristic Path Length</h4>
+          <p>Average shortest path length between all pairs of nodes. Inverse relationship with global efficiency. Shorter = more integrated.</p>
+        </div>
+        <div class="card card-accent gold">
+          <h4>Modularity (Q)</h4>
+          <p>How cleanly the network divides into distinct communities or modules. Higher Q = stronger community structure, more segregation between systems.</p>
+        </div>
+        <div class="card card-accent plum">
+          <h4>Small-Worldness (σ)</h4>
+          <p>Ratio of normalised clustering coefficient to normalised path length. σ > 1 indicates small-world topology. The brain typically shows σ ≈ 1.5–3.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="gt-local" class="tab-panel">
+      <div class="card-grid">
+        <div class="card card-accent">
+          <h4>Clustering Coefficient</h4>
+          <p>For each node: the fraction of the node's neighbours that are also connected to each other. High clustering = tight local neighbourhood. Can be averaged across nodes for a global summary.</p>
+        </div>
+        <div class="card card-accent teal">
+          <h4>Local Efficiency</h4>
+          <p>For each node: global efficiency of the subgraph formed by its immediate neighbours (excluding the node itself). Measures fault-tolerance: how well the network functions around each node if it is removed.</p>
+        </div>
+        <div class="card card-accent gold">
+          <h4>Betweenness Centrality</h4>
+          <p>For each node: fraction of all shortest paths (between every pair of other nodes) that pass through it. High betweenness = critical bridge or bottleneck. Identifies different "important" nodes than degree.</p>
+        </div>
+        <div class="card card-accent plum">
+          <h4>Rich Club Coefficient</h4>
+          <p>For nodes with degree above threshold k: how densely interconnected they are, normalised by what is expected by chance. Values > 1 indicate hub-to-hub overconnectivity (rich club organisation).</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="gt-findings" class="tab-panel">
+      <div class="callout callout-key">
+        <p><strong>Meta-analytic effect sizes in schizophrenia structural connectomes</strong> (48-study meta-analysis, Neuroscience &amp; Biobehavioral Reviews, 2023):</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Metric</th><th>Direction in SZ</th><th>Effect Size (Hedges' g)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Clustering coefficient</td><td>↓ Reduced</td><td>g = −0.35</td></tr>
+            <tr><td>Local efficiency</td><td>↓ Reduced</td><td>g = −0.86</td></tr>
+            <tr><td>Global efficiency</td><td>↓ Reduced</td><td>g = −0.58</td></tr>
+            <tr><td>Characteristic path length</td><td>↑ Increased</td><td>g = +0.53</td></tr>
+            <tr><td>Small-worldness</td><td>↓ Reduced</td><td>significant</td></tr>
+            <tr><td>Functional connectome metrics (most)</td><td>No significant difference</td><td>n.s.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-small text-muted" style="margin-top:0.5rem;">Note: FC graph metrics showed no significant group differences except small-worldness, possibly reflecting compensatory functional reconfiguration or methodological heterogeneity across studies.</p>
+    </div>
+  </section>
+
+  <!-- METHOD 2 -->
+  <section class="section reveal">
+    <h2>2. SC–FC Coupling Analysis</h2>
+    <span class="tag teal">Structure–Function</span>
+    <span class="tag gold">Gradient</span>
+
+    <p><strong>Question answered:</strong> How tightly does each region's pattern of structural connections predict its pattern of functional connections? Where is this coupling altered in disease?</p>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Procedure</h3>
+
+    <div class="formula-box">
+      <span class="formula">For each region i:</span>
+      <span class="formula">coupling(i) = Spearman_correlation( SC[i,:], FC[i,:] )</span>
+      <p class="formula-caption">Where SC[i,:] is region i's row in the structural connectivity matrix (its connections to all other regions), and FC[i,:] is the same for functional connectivity. The result is a value between −1 and +1 for each region, reflecting how well that region's structural "fingerprint" predicts its functional "fingerprint."</p>
+    </div>
+
+    <p>This gives one coupling value per brain region per subject. Researchers then either (a) average across all regions for a global coupling value per subject, or (b) examine the spatial map of coupling and test which regions differ between groups or correlate with clinical variables.</p>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">The Cortical Gradient</h3>
+    <p>SC–FC coupling is not uniform. Baum et al. (PNAS, 2020) established the canonical gradient:</p>
+
+    <div class="card-grid" style="margin:1rem 0;">
+      <div class="card card-accent gold">
+        <h4>High Coupling: Sensory/Motor Cortex</h4>
+        <p>Primary visual cortex, somatomotor cortex. Function tightly constrained by wiring. These regions do specific, predictable jobs that their structural inputs determine.</p>
+      </div>
+      <div class="card card-accent plum">
+        <h4>Low Coupling: Association Cortex</h4>
+        <p>Prefrontal cortex, default mode network. Function less constrained by wiring. These regions are "free" to participate in flexible, context-dependent computations that go beyond their direct structural connections.</p>
+      </div>
+    </div>
+
+    <p>In adolescent development, coupling in transmodal (association) cortex <em>increases</em>, mediating improvements in executive function — suggesting that the maturation of SC–FC relationships in flexible brain regions is developmentally important.</p>
+
+    <p>In schizophrenia, coupling changes are module-dependent: some functional networks show increased coupling, others decreased (Sun et al., Human Brain Mapping, 2017). The paradoxical finding that <em>chronic</em> patients show increased overall SC–FC coupling (van den Heuvel et al., 2013) is interpreted as the brain becoming more rigidly constrained by its remaining structural architecture when flexible rich-club connections are lost.</p>
+  </section>
+
+  <!-- METHOD 3 -->
+  <section class="section reveal">
+    <h2>3. Network-Based Statistic (NBS)</h2>
+    <span class="tag rust">Subnetwork Detection</span>
+    <span class="tag teal">Mass-Univariate</span>
+
+    <p><strong>Question answered:</strong> Which specific connections (edges) differ between groups? Where exactly is the connectivity disrupted?</p>
+
+    <p>The challenge: a 83-node connectivity matrix has 83×82/2 = 3,403 possible edges. Testing each separately with a t-test and then correcting for multiple comparisons (Bonferroni or FDR) is extremely conservative — the power to detect any individual edge difference is very low. NBS solves this by exploiting the fact that disease-related changes tend to form connected subnetworks, not random scattered edges.</p>
+
+    <div class="callout callout-key">
+      <p><strong>NBS algorithm (Zalesky, Fornito &amp; Bullmore, NeuroImage, 2010):</strong></p>
+    </div>
+
+    <div class="timeline" style="margin-top:1rem;">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-title">Step 1: Edge-wise t-tests</p>
+        <p class="timeline-desc">Compute a t-statistic at every edge comparing the two groups (e.g., patients vs. controls).</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-title">Step 2: Threshold</p>
+        <p class="timeline-desc">Apply a primary threshold (e.g., t > 2.5) to identify supra-threshold edges. Which edges have a large enough group difference to be of interest?</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-title">Step 3: Connected components</p>
+        <p class="timeline-desc">Among the supra-threshold edges, identify connected components — clusters of edges that form a connected subnetwork (you can traverse the subnetwork by moving between adjacent edges).</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-title">Step 4: Permutation testing</p>
+        <p class="timeline-desc">Randomly permute group labels thousands of times. For each permutation, repeat steps 1–3 and record the largest component size. This builds a null distribution of maximum component sizes under the null hypothesis of no group difference.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-title">Step 5: Significance</p>
+        <p class="timeline-desc">A real component is significant if its size exceeds the 95th percentile of the null distribution (FWE-corrected p < 0.05).</p>
+      </div>
+    </div>
+
+    <p style="margin-top:1rem;"><strong>Founding paper result:</strong> NBS identified an expansive fronto-temporal dysconnected subnetwork in schizophrenia that standard FDR correction completely missed — demonstrating its superior power for subnetwork detection. Nelson et al. (NeuroImage: Clinical, 2017) extended this to multimodal NBS, simultaneously testing SC and FC in 29 patients vs. 29 controls and identifying distinguishing components in both modalities plus an intermodal component.</p>
+  </section>
+
+  <!-- METHOD 4 -->
+  <section class="section reveal">
+    <h2>4. Machine Learning Classification</h2>
+    <span class="tag plum">Biomarkers</span>
+    <span class="tag gold">Prediction</span>
+
+    <p><strong>Question answered:</strong> Can connectivity patterns, treated as individual-level features, classify patients vs. controls? Are connectivity measures useful biomarkers?</p>
+
+    <p>Researchers extract features from connectivity matrices — edge weights, graph metrics, or entire vectorised matrices — and train classifiers to distinguish patients from controls. Performance is evaluated using cross-validation (typically leave-one-out or 5-fold) to avoid overfitting.</p>
+
+    <div class="table-wrap" style="margin:1.5rem 0;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Approach</th><th>Features</th><th>Key Finding</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Brain fingerprinting (Finn et al., 2015)</td>
+            <td>Full FC matrix</td>
+            <td>~93% identification accuracy across sessions; frontoparietal FC most distinctive</td>
+          </tr>
+          <tr>
+            <td>CPM (Shen et al., 2017)</td>
+            <td>Edges correlated with behaviour</td>
+            <td>Standard framework for FC-based prediction; predicts cognitive ability, symptoms</td>
+          </tr>
+          <tr>
+            <td>SVM on SC+FC (Gutierrez-Gomez et al., 2020)</td>
+            <td>Multi-modal SC+FC edges</td>
+            <td>80–93% classification accuracy; multi-modal > unimodal; 234-node scale lowest (noise)</td>
+          </tr>
+          <tr>
+            <td>Graph neural networks</td>
+            <td>Full connectivity graph</td>
+            <td>Recent approaches leveraging network topology directly; promising generalisation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><strong>Critical caveat:</strong> High within-sample classification accuracy does not mean the biomarker is clinically useful. <strong>Generalisation across sites</strong> is the key challenge (Arbabshirani et al., NeuroImage, 2017). A classifier trained on one hospital's scanner with one protocol may perform poorly on data from another site. This is particularly problematic for psychiatric conditions where effect sizes are moderate and between-site technical variance can exceed biological variance.</p>
+    </div>
+  </section>
+
+  <!-- METHOD 5 -->
+  <section class="section reveal">
+    <h2>5. Virtual Lesion Experiments</h2>
+    <span class="tag teal">In Silico</span>
+    <span class="tag rust">Hub Vulnerability</span>
+
+    <p><strong>Question answered:</strong> Which nodes or connections are most critical for maintaining network integrity? What happens when specific hubs are damaged?</p>
+
+    <p>Virtual lesion experiments computationally remove (or attenuate) a node or edge from a structural connectome, then measure the consequences. Two main approaches:</p>
+
+    <div class="card-grid" style="margin:1.5rem 0;">
+      <div class="card card-accent">
+        <h4>Graph-Metric Lesions</h4>
+        <p>Remove a node (and all its edges), recompute network metrics (global efficiency, path length, etc.), and measure the drop. The larger the drop, the more critical the removed node. Reveals which nodes are "keystones" of the network architecture.</p>
+      </div>
+      <div class="card card-accent teal">
+        <h4>Biophysical Model Lesions</h4>
+        <p>Introduce the lesion into a Kuramoto or DMF model, re-simulate FC, and compare simulated FC change to empirically measured FC change. Can test whether structural damage mechanistically explains observed functional disruption.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:1.5rem 0 0.75rem;">Key Findings</h3>
+    <p>Alstott, Breakspear, Hagmann, Cammoun, and Sporns (PLoS Computational Biology, 2009) showed that simulated lesions along the cortical midline and temporo-parietal junction produced the largest <em>distributed</em> changes in simulated FC — while sensory/motor lesions had more localised effects. Hub removal caused disproportionately larger disruptions than random removal.</p>
+
+    <p>Aerts, Fias, Caeyenberghs, and Marinazzo (Brain, 2016) established the formal framework of <strong>hub vulnerability</strong>: the brain is resilient to random damage but highly sensitive to targeted hub disruption. This is the same principle exploited by pathogens attacking critical internet infrastructure — random damage distributes itself; targeted hub damage cascades.</p>
+
+    <p style="margin-top:1rem;"><strong>Connection to schizophrenia:</strong> Hub vulnerability research directly predicts that schizophrenia's preferential rich-club disruption should cause disproportionate network-wide dysfunction. Virtual lesion studies confirm this: removing rich-club connections from healthy connectomes produces FC changes that resemble the empirically measured FC differences in schizophrenia patients.</p>
+  </section>
+
+  <!-- Toolkit summary -->
+  <section class="section reveal">
+    <h2>The Toolkit at a Glance</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Method</th><th>Data Used</th><th>Core Question</th><th>Key Output</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Graph Theory</td>
+            <td>SC or FC matrix</td>
+            <td>How is network architecture organised/disrupted?</td>
+            <td>Global efficiency, clustering, path length, rich club coefficient</td>
+          </tr>
+          <tr>
+            <td>SC–FC Coupling</td>
+            <td>SC + FC matrices</td>
+            <td>How tightly does structure predict function, regionally?</td>
+            <td>Regional coupling values; coupling gradient maps</td>
+          </tr>
+          <tr>
+            <td>NBS</td>
+            <td>SC or FC matrices</td>
+            <td>Which specific connections/subnetworks differ between groups?</td>
+            <td>Dysconnected subnetwork components; FWE-corrected p-values</td>
+          </tr>
+          <tr>
+            <td>Machine Learning</td>
+            <td>SC, FC, or graph metrics</td>
+            <td>Can connectivity classify patients vs. controls?</td>
+            <td>Classification accuracy; important features; diagnostic biomarkers</td>
+          </tr>
+          <tr>
+            <td>Virtual Lesions</td>
+            <td>SC matrix ± biophysical model</td>
+            <td>Which nodes/edges are critical? Does structural damage explain FC changes?</td>
+            <td>Lesion impact maps; hub vulnerability ranking; simulated FC</td>
+          </tr>
+          <tr>
+            <td>Computational Modelling</td>
+            <td>SC matrix</td>
+            <td>Can we mechanistically explain FC from SC using neural dynamics?</td>
+            <td>Simulated FC; metastability; fitted parameters (E/I balance, coupling)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="page-nav-row">
+    <a href="schizophrenia.html" class="page-nav-btn">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">Schizophrenia</span>
+    </a>
+    <a href="models.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">Computational Models</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

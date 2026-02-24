@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lausanne Dataset — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html" class="nav-active">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero" style="background: linear-gradient(160deg, #2c2416 0%, #1a3a3a 100%);">
+  <h1>The Lausanne Dataset</h1>
+  <p class="subtitle">Zenodo record 3758534 — a worked guide to what it contains, what each variable means, and how researchers actually use it.</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">›</span>
+    The Lausanne Dataset
+  </nav>
+
+  <div class="callout callout-info reveal">
+    <p><strong>Why this dataset matters:</strong> The Lausanne schizophrenia dataset (Zenodo 3758534) is one of the most widely used openly available structural connectome datasets in computational psychiatry. It has been used to benchmark SC–FC coupling models, test dysconnection hypotheses, validate generative network models, and train classifiers. Understanding its structure is prerequisite to reading a large chunk of the connectomics literature.</p>
+  </div>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="section reveal">
+    <h2>At a Glance</h2>
+
+    <div class="stat-strip" style="margin: 1.5rem 0;">
+      <div class="stat-item">
+        <span class="stat-num">27</span>
+        <span class="stat-label">Patients with<br>schizophrenia (SZ)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">27</span>
+        <span class="stat-label">Healthy controls<br>(HC), age-matched</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label">SC weight<br>types per subject</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Parcellation<br>scales (83–1015 ROIs)</span>
+      </div>
+    </div>
+
+    <p>The dataset was collected at the University of Lausanne (CHUV/UNIL) and released by Patric Hagmann's group. Each participant underwent:</p>
+    <ul class="content-list">
+      <li><strong>Diffusion spectrum imaging (DSI)</strong> — a high-angular-resolution variant of diffusion MRI that resolves crossing fibres better than standard DTI, enabling more accurate tractography in complex white matter regions.</li>
+      <li><strong>Resting-state fMRI (rs-fMRI)</strong> — BOLD signal recorded while participants lay still in the scanner, eyes open, allowing derivation of functional connectivity matrices.</li>
+      <li><strong>T1-weighted structural MRI</strong> — for cortical parcellation and registration.</li>
+    </ul>
+
+    <div class="callout callout-warn reveal" style="margin-top: 1.5rem;">
+      <p><strong>Sample size caveat:</strong> 27 per group is modest by neuroimaging standards. Effect sizes in this dataset should be treated as exploratory. Studies using this data for classification typically report leave-one-out cross-validation, which inflates apparent accuracy — check replication status before citing.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PARCELLATIONS ===================== -->
+  <section class="section reveal">
+    <h2>The Five Parcellation Scales</h2>
+    <p>Brain connectivity matrices are not absolute — they depend on how you chop the brain into regions. The Lausanne dataset uses the <strong>Lausanne multi-scale atlas</strong>, derived from the Desikan-Killiany parcellation and subdivided at five increasing resolutions. This allows researchers to test whether findings are robust across spatial scales (if an effect disappears at finer parcellations, it may be an artefact of regional averaging).</p>
+
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Scale</th>
+            <th>Label</th>
+            <th>Cortical ROIs</th>
+            <th>Total nodes (+ subcortical)</th>
+            <th>Typical use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>scale033</code></td>
+            <td>Scale 1</td>
+            <td>~68</td>
+            <td>83</td>
+            <td>Whole-brain graph theory, rich-club analysis, Kuramoto models</td>
+          </tr>
+          <tr>
+            <td><code>scale060</code></td>
+            <td>Scale 2</td>
+            <td>~120</td>
+            <td>129</td>
+            <td>Moderate resolution SC–FC coupling studies</td>
+          </tr>
+          <tr>
+            <td><code>scale125</code></td>
+            <td>Scale 3</td>
+            <td>~250</td>
+            <td>234</td>
+            <td>Balance between resolution and tractography noise</td>
+          </tr>
+          <tr>
+            <td><code>scale250</code></td>
+            <td>Scale 4</td>
+            <td>~500</td>
+            <td>463</td>
+            <td>High-resolution coupling; computationally expensive models</td>
+          </tr>
+          <tr>
+            <td><code>scale500</code></td>
+            <td>Scale 5</td>
+            <td>~1000</td>
+            <td>1015</td>
+            <td>Fine-grained; rarely used in whole-brain dynamic models</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:1rem;"><strong>Subcortical nodes</strong> (amygdala, hippocampus, thalamus, putamen, pallidum, nucleus accumbens, caudate — bilateral) are appended at all scales. These 16 subcortical nodes are the same across all five scales; only cortical parcellation changes.</p>
+
+    <div class="callout callout-note reveal">
+      <p><strong>Which scale to use?</strong> Most published work on this dataset uses <strong>scale033 (83 nodes)</strong> because it balances tractographic reliability with enough nodes to observe rich-club structure, hub topology, and meaningful graph metrics. The coarser the scale, the more each node's signal averages across heterogeneous cortex — but finer scales amplify tractography noise in thin white matter pathways.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SC WEIGHTS ===================== -->
+  <section class="section reveal">
+    <h2>The Five Structural Connectivity Weight Types</h2>
+    <p>For each parcellation scale, the dataset provides <strong>five different ways of quantifying the strength</strong> of white matter connections between regions. These are not interchangeable — they measure different biological properties and behave differently in downstream analyses.</p>
+
+    <div class="glossary-grid" style="margin-top:1.5rem;">
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term"><code>SC_count</code> — Streamline Count <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The raw number of tractography streamlines connecting two regions. This is the most direct output of deterministic or probabilistic tractography algorithms. A streamline is a reconstructed path through the diffusion field — not a real axon, but a computational trajectory consistent with the measured diffusion signal.</p>
+          <p><strong>Pros:</strong> Simple, interpretable, widely used baseline. <strong>Cons:</strong> Strongly biased by region size (larger regions attract more streamlines) and distance (longer tracts have fewer streamlines reaching the endpoint — the "distance penalty"). Raw counts should almost always be normalised before use.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term"><code>SC_density</code> — Streamline Density <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>Streamline count normalised by the total number of streamlines seeded, giving a connection <em>probability</em> rather than an absolute count. This partially corrects for differences in total tractography effort across subjects and runs.</p>
+          <p>Density is more suitable for group comparisons than raw counts, but it does not correct for region size or distance bias. For many analyses (SC–FC coupling, generative models), density matrices are the standard input.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term"><code>SC_fa</code> — Mean FA Along Tract <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p><strong>Fractional Anisotropy (FA)</strong> measures how directionally constrained water diffusion is along a voxel. FA = 1 means perfectly anisotropic (all diffusion along one axis, i.e., a tight myelinated bundle); FA = 0 means perfectly isotropic (diffusion equal in all directions, i.e., grey matter or CSF).</p>
+          <p><code>SC_fa</code> is the mean FA of all voxels along the streamlines connecting two regions. It serves as a proxy for <strong>white matter microstructural integrity</strong> — higher FA indicates denser, more myelinated, or less damaged fibre organisation. This is the weight most sensitive to white matter pathology, including the demyelination seen in schizophrenia.</p>
+          <p><strong>Caveat:</strong> FA conflates multiple microstructural properties (myelination, axon diameter, fibre coherence, crossing fibres) and cannot distinguish between them. In crossing-fibre regions it systematically underestimates coherence.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term"><code>SC_length</code> — Mean Tract Length <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>The average Euclidean or curvilinear length (in mm) of streamlines connecting two regions. This is not a measure of connection <em>strength</em> per se — it is geometric information about <em>where</em> in the brain the connection is.</p>
+          <p>Length matters because: (1) signal propagation time scales with axon length; (2) longer tracts are harder to reconstruct reliably; (3) in generative network models, wiring cost is often defined as total tract length, so you need this to compute cost penalties. Length is also used to correct density estimates (longer connections have fewer streamlines, so density/length = corrected density).</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term"><code>SC_number_of_fibers</code> — Number of Fibres <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>In the Lausanne dataset this is closely related to streamline count but reflects the output of the specific tractography pipeline parameters (DSI Studio / MRtrix, with specific seeding density). Depending on preprocessing version, this may differ subtly from <code>SC_count</code> in normalisation.</p>
+          <p>In practice, many published papers treat <code>SC_count</code> and <code>SC_number_of_fibers</code> as equivalent. Always check the specific Zenodo version and preprocessing README to confirm which variable was used in a paper you're trying to reproduce.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout callout-info reveal" style="margin-top:2rem;">
+      <p><strong>Which weight to use for what:</strong></p>
+      <ul style="margin-top:0.5rem; padding-left:1.2rem;">
+        <li style="margin-bottom:0.4rem;"><strong>SC–FC coupling / Kuramoto models:</strong> <code>SC_density</code> or log-normalised <code>SC_count</code> — you want connection probability, not raw geometry.</li>
+        <li style="margin-bottom:0.4rem;"><strong>Schizophrenia group differences in white matter:</strong> <code>SC_fa</code> — most sensitive to microstructural pathology.</li>
+        <li style="margin-bottom:0.4rem;"><strong>Generative network models (wiring cost):</strong> <code>SC_length</code> as the cost term, <code>SC_density</code> as the value term.</li>
+        <li style="margin-bottom:0.4rem;"><strong>Graph theory (degree, clustering, path length):</strong> Binary thresholded <code>SC_density</code> — binarise at a consistent threshold (e.g., keep top 30% of edges by weight) then compute metrics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== FC MATRICES ===================== -->
+  <section class="section reveal">
+    <h2>Functional Connectivity Matrices</h2>
+    <p>Alongside SC, the dataset provides <strong>resting-state fMRI functional connectivity matrices</strong> — one per subject per parcellation scale. These are computed as Pearson correlations between the mean BOLD time series of each region pair, after standard preprocessing (motion correction, band-pass filtering ~0.01–0.1 Hz, nuisance regression of white matter and CSF signals, spatial smoothing).</p>
+
+    <p>FC matrices are symmetric, with values ranging from approximately −1 to +1. Negative FC values are common and controversial: they may reflect genuine anticorrelation (e.g., default mode vs. task-positive networks) or artefacts of global signal regression. The Lausanne dataset uses global signal regression, so negative values are expected and should not be discarded.</p>
+
+    <div class="callout callout-warn reveal">
+      <p><strong>FC is not SC.</strong> FC measures statistical dependence between BOLD signals — it reflects functional coupling, which depends on SC but is not identical to it. The correlation between SC and FC matrices is typically 0.3–0.6 in healthy adults (scale-dependent). The <em>unexplained variance</em> — where FC diverges from SC — is a primary object of study: it may reflect polysynaptic communication, dynamic reconfiguration, or disease-related decoupling.</p>
+    </div>
+  </section>
+
+  <!-- ===================== DATA STRUCTURE ===================== -->
+  <section class="section reveal">
+    <h2>File & Matrix Structure</h2>
+    <p>The Zenodo record contains MATLAB <code>.mat</code> files (loadable in Python via <code>scipy.io.loadmat</code> or <code>h5py</code> for v7.3 files). The typical structure for one subject at one scale is:</p>
+
+    <div class="code-block reveal">
+      <div class="code-label">Python — loading the dataset</div>
+      <pre><code>import scipy.io as sio
+import numpy as np
+
+data = sio.loadmat('lausanne_scale033.mat')
+
+# Keys vary by dataset version; typical structure:
+SC_density = data['SC_density']   # shape: (N_subjects, N_regions, N_regions)
+SC_fa      = data['SC_fa']        # same shape
+FC         = data['FC']           # Pearson correlation matrices
+labels     = data['group']        # 0 = HC, 1 = SZ (or similar coding)
+
+# Extract single subject
+subject_0_SC = SC_density[0]      # (83, 83) symmetric matrix
+subject_0_FC = FC[0]              # (83, 83) symmetric matrix
+
+# Log-normalise SC (common preprocessing step)
+SC_log = np.log1p(subject_0_SC)   # log(1 + x), handles zeros</code></pre>
+    </div>
+
+    <div class="callout callout-note reveal" style="margin-top:1.5rem;">
+      <p><strong>Self-connections (diagonal):</strong> The matrix diagonal (region connecting to itself) should be set to zero before any analysis. Some versions of the dataset ship with non-zero diagonals from tractography artefacts. Always zero the diagonal explicitly.</p>
+    </div>
+
+    <h3 style="margin-top: 2rem;">Matrix Preprocessing Pipeline</h3>
+    <p>Before running any analysis, the standard preprocessing sequence is:</p>
+
+    <div class="timeline-list reveal">
+      <div class="tl-item">
+        <div class="tl-marker" style="background: var(--accent-teal);"></div>
+        <div class="tl-body">
+          <strong>1. Zero the diagonal</strong>
+          <p><code>np.fill_diagonal(SC, 0)</code> — removes self-loops from tractography bleed-through.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker" style="background: var(--accent-teal);"></div>
+        <div class="tl-body">
+          <strong>2. Symmetrise</strong>
+          <p><code>SC = (SC + SC.T) / 2</code> — tractography is asymmetric by construction (seeding artefact), but anatomical connections are bidirectional at this scale.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker" style="background: var(--accent-teal);"></div>
+        <div class="tl-body">
+          <strong>3. Log-normalise (for SC_count / SC_density)</strong>
+          <p><code>SC = np.log1p(SC)</code> — SC weight distributions are highly right-skewed; log-normalisation prevents a small number of very strong connections from dominating coupling models and graph metrics.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker" style="background: var(--accent-teal);"></div>
+        <div class="tl-body">
+          <strong>4. Threshold (for binary graph theory)</strong>
+          <p>Keep the top <em>k</em>% of edges by weight, set rest to zero. Common choices: 10–30% density. Threshold consistently across subjects — do not threshold each subject to the same absolute weight value, as this produces different densities per subject.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-marker" style="background: var(--accent-teal);"></div>
+        <div class="tl-body">
+          <strong>5. Row-normalise (for Kuramoto / mean-field coupling)</strong>
+          <p><code>SC_norm = SC / SC.sum(axis=1, keepdims=True)</code> — converts the weight matrix into a coupling matrix where each node's total input is comparable across subjects, preventing high-degree nodes from artificially dominating model dynamics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ANALYSES ===================== -->
+  <section class="section reveal">
+    <h2>Key Published Analyses Using This Dataset</h2>
+    <p>Understanding what the dataset has been used for helps calibrate what questions it can and cannot answer.</p>
+
+    <div class="toc-grid" style="margin-top:1.5rem;">
+
+      <div class="toc-card col-teal reveal" style="cursor:default;">
+        <h3>SC–FC Coupling</h3>
+        <p>Correlation between flattened SC and FC matrices across all region pairs. Controls show ~0.4–0.5 Spearman ρ; patients show reduced coupling in prefrontal–limbic pathways. Used to argue that white matter degradation in SZ directly reduces functional co-activation.</p>
+      </div>
+
+      <div class="toc-card col-plum reveal" style="cursor:default;">
+        <h3>Rich Club Disruption</h3>
+        <p>Identification of rich-club nodes (high-degree hubs that are more densely interconnected than expected by chance) and comparison of rich-club connection strength between SZ and HC. Patients show specifically reduced rich-club SC_fa — hub-to-hub pathways are most affected.</p>
+      </div>
+
+      <div class="toc-card col-rust reveal" style="cursor:default;">
+        <h3>Kuramoto Model Fitting</h3>
+        <p>Using SC_density as the coupling matrix in a Kuramoto oscillator model, fitting coupling parameter <em>K</em> to maximise FC similarity. Patients often require different optimal <em>K</em>, suggesting altered gain or signal transmission in the underlying white matter.</p>
+      </div>
+
+      <div class="toc-card col-gold reveal" style="cursor:default;">
+        <h3>Generative Network Modelling</h3>
+        <p>Using SC_length as wiring cost and SC_density as the target, fitting generative rules (clustering-based, degree-based, spatial) to reproduce the observed connectivity. Evaluates whether schizophrenia connectomes arose from different wiring rules during development.</p>
+      </div>
+
+      <div class="toc-card col-sage reveal" style="cursor:default;">
+        <h3>Machine Learning Classification</h3>
+        <p>Using graph metrics (global efficiency, clustering coefficient, modularity) or flattened SC/FC vectors as features to classify SZ vs HC. LOOCV accuracy typically 65–80%. Interpret these numbers cautiously — 27 per group is underpowered for robust classification.</p>
+      </div>
+
+      <div class="toc-card col-teal reveal" style="cursor:default;">
+        <h3>Network-Based Statistics (NBS)</h3>
+        <p>Non-parametric testing for connected subnetworks showing group differences in SC weights, controlling family-wise error. Identifies <em>which specific edges</em> are disrupted, rather than a single global metric. NBS subnetworks in this dataset consistently implicate frontal, temporal, and limbic connections.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LIMITATIONS ===================== -->
+  <section class="section reveal">
+    <h2>Limitations & Confounds to Know</h2>
+
+    <div class="glossary-grid">
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term">Tractography is not ground truth <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>Diffusion tractography reconstructs <em>plausible fibre paths</em>, not confirmed axons. False positives (streamlines through non-existent connections) and false negatives (missing deep or crossing-fibre tracts) are both common. This is not unique to this dataset but is a fundamental limit of the technology. Findings should be cross-validated with post-mortem histology or tract-tracing atlases where possible.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term">Medication confound <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>Most SZ participants in this dataset were on antipsychotic medication. Antipsychotics alter BOLD signal, functional connectivity, and potentially white matter microstructure. SC differences between SZ and HC may partly reflect medication effects rather than disease pathophysiology. Some analyses attempt to control for chlorpromazine equivalents as a covariate.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term">Head motion <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>Patients with schizophrenia move more in the scanner than healthy controls. Head motion artificially inflates short-range FC and deflates long-range FC, directly mimicking some aspects of the dysconnection pattern. Scrubbing (removing high-motion volumes), motion-regressing FC matrices, and reporting mean framewise displacement per group are all necessary for interpretable FC results.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term">Cross-sectional design <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>This dataset is cross-sectional — each participant was scanned once. It cannot distinguish: (1) pre-existing connectivity differences (neurodevelopmental), (2) illness-induced changes, (3) medication effects, or (4) secondary effects of chronic illness. Longitudinal designs (same subjects scanned before and after illness onset or treatment) are needed to disentangle these, but are rarely available.</p>
+        </div>
+      </div>
+
+      <div class="glossary-item reveal">
+        <div class="glossary-term">Single-site, single-scanner <span class="arrow">▶</span></div>
+        <div class="glossary-def">
+          <p>All data were collected at CHUV Lausanne on a single scanner. Single-site studies can show high internal reliability but may not generalise to other scanners, acquisition protocols, or ethnic/demographic groups. Replication in multisite datasets (e.g., HCP, UK Biobank, COBRE, MCIC) is required before drawing strong clinical conclusions.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== ACCESS ===================== -->
+  <section class="section reveal">
+    <h2>Accessing the Dataset</h2>
+    <p>The dataset is publicly available under a Creative Commons licence from Zenodo:</p>
+
+    <div class="callout callout-note reveal">
+      <p><strong>Zenodo record:</strong> <a href="https://zenodo.org/record/3758534" target="_blank" rel="noopener">zenodo.org/record/3758534</a></p>
+      <p style="margin-top:0.5rem;">Cite as: Meskaldji, D. E., et al. (2020). <em>Structural and functional connectivity of 27 schizophrenia patients and 27 healthy controls.</em> Zenodo.</p>
+    </div>
+
+    <p>For Python users, the dataset can be loaded directly after download:</p>
+    <div class="code-block reveal">
+      <div class="code-label">Python — full loading and preprocessing example</div>
+      <pre><code>import scipy.io as sio
+import numpy as np
+
+# Load
+raw = sio.loadmat('lausanne_scale033.mat', squeeze_me=True)
+SC  = raw['SC_density'].astype(float)   # (54, 83, 83)
+FC  = raw['FC'].astype(float)           # (54, 83, 83)
+dx  = raw['group'].astype(int)          # 0=HC, 1=SZ
+
+# Preprocess each subject
+def preprocess_SC(mat):
+    mat = (mat + mat.T) / 2             # symmetrise
+    np.fill_diagonal(mat, 0)            # zero diagonal
+    mat = np.log1p(mat)                 # log-normalise
+    return mat
+
+SC_proc = np.stack([preprocess_SC(SC[i]) for i in range(54)])
+
+# Group-level mean matrices
+SC_HC = SC_proc[dx == 0].mean(axis=0)
+SC_SZ = SC_proc[dx == 1].mean(axis=0)
+
+# SC-FC correlation per subject
+def upper_tri(mat):
+    idx = np.triu_indices(mat.shape[0], k=1)
+    return mat[idx]
+
+sc_fc_corr = [
+    np.corrcoef(upper_tri(SC_proc[i]), upper_tri(FC[i]))[0,1]
+    for i in range(54)
+]
+
+print(f"Mean SC-FC coupling (HC): {np.mean(sc_fc_corr[dx==0]):.3f}")
+print(f"Mean SC-FC coupling (SZ): {np.mean(sc_fc_corr[dx==1]):.3f}")</code></pre>
+    </div>
+  </section>
+
+  <!-- ===================== NAV ===================== -->
+  <section class="section reveal">
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+      <a href="analytical-methods.html" class="btn-primary">← Analytical Methods</a>
+      <a href="frontier.html" class="btn-secondary">Frontier 2025 →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Key sources: Meskaldji et al. (Zenodo 3758534, 2020); Hagmann et al. (PLOS Biology, 2008); van den Heuvel & Sporns (Journal of Neuroscience, 2011); Cabral et al. (NeuroImage, 2012).</p>
+  <p style="margin-top:0.5rem; color:rgba(176,168,152,0.5);">This is an educational guide. Always consult primary sources for research use.</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

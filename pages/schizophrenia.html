@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schizophrenia as Test Case — Computational Connectomics</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">🧠 Connectomics</a>
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="timeline.html">History</a></li>
+      <li><a href="big-questions.html">Big Questions</a></li>
+      <li><a href="schizophrenia.html">Schizophrenia</a></li>
+      <li><a href="analytical-methods.html">Methods</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="frontier.html">Frontier 2025</a></li>
+      <li><a href="dataset.html">The Dataset</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1>Schizophrenia as a Test Case</h1>
+  <p class="subtitle">Why this disorder became computational connectomics' central proving ground</p>
+</header>
+
+<main class="page-content">
+
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span>
+    Schizophrenia
+  </nav>
+
+  <!-- Why Schizophrenia -->
+  <section class="section reveal">
+    <h2>Why Schizophrenia?</h2>
+
+    <p>Schizophrenia occupies a privileged position in computational connectomics research for a specific reason: it appears to be a <strong>disease of connectivity</strong>, not a disease of a single brain region. Unlike, say, a focal stroke or a tumour, schizophrenia produces widespread, distributed disruption — yet this disruption is not random. It converges, with remarkable consistency across studies and cohorts, on the <em>most topologically important</em> connections in the brain.</p>
+
+    <p>This makes it a perfect test case for connectomics theory: if hub vulnerability is a genuine property of brain networks, schizophrenia should target hubs. It does. If rich club connectivity provides global integration, its disruption should produce widespread but structured dysfunction. It does. If structural disconnection drives functional dysconnectivity, SC changes should precede and predict FC changes. Evidence accumulates that they do.</p>
+
+    <div class="callout callout-info">
+      <p><strong>Prevalence:</strong> Schizophrenia affects approximately 1% of the global population (~24 million people worldwide, WHO data). Symptoms typically emerge in late adolescence to early adulthood. It causes substantial long-term disability, with only ~20% of patients achieving functional recovery under current treatments. Better understanding of its biological basis is a major clinical priority.</p>
+    </div>
+  </section>
+
+  <!-- Dysconnection Hypothesis -->
+  <section class="section reveal">
+    <h2>The Dysconnection Hypothesis</h2>
+
+    <p>The leading neuroscientific framework for schizophrenia — formalised by Friston and Stephan (Schizophrenia Research, 2016) — proposes that the disorder arises from aberrant <strong>NMDA receptor-mediated synaptic plasticity</strong>. Here is the causal chain the hypothesis proposes:</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-rust); box-shadow:0 0 0 2px var(--accent-rust)"></div>
+        <p class="timeline-title">Step 1: NMDA Receptor Hypofunction</p>
+        <p class="timeline-desc">NMDA receptors, critical for coincidence detection and Hebbian learning ("neurons that fire together, wire together"), function abnormally. This may have genetic origins — many schizophrenia risk genes affect glutamate signalling pathways.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-gold); box-shadow:0 0 0 2px var(--accent-gold)"></div>
+        <p class="timeline-title">Step 2: Disrupted Synaptic Plasticity</p>
+        <p class="timeline-desc">With NMDA receptors functioning abnormally, the normal processes by which the brain calibrates its connections (Hebbian plasticity) are impaired. The brain cannot properly update its internal models based on experience.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent-teal); box-shadow:0 0 0 2px var(--accent-teal)"></div>
+        <p class="timeline-title">Step 3: Failed Predictive Coding</p>
+        <p class="timeline-desc">The brain constantly generates predictions about incoming sensory input. These predictions are updated based on prediction errors (mismatches between predicted and actual input). Disrupted plasticity means prediction errors are not properly used to update the model — the brain misattributes internally generated signals.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-title">Step 4: Core Symptoms</p>
+        <p class="timeline-desc">Positive symptoms (hallucinations = internally generated signals experienced as external; delusions = false beliefs that result from misattributed prediction errors), negative symptoms (from disrupted reward/motivation circuitry), and cognitive deficits (from impaired frontal executive circuitry).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structural Evidence -->
+  <section class="section reveal">
+    <h2>Structural Connectivity Evidence</h2>
+
+    <div class="callout callout-key">
+      <p><strong>The single largest study:</strong> The ENIGMA Schizophrenia DTI Working Group (Kelly et al., Molecular Psychiatry, 2018) pooled diffusion MRI from <strong>4,322 individuals</strong> across 29 international sites — the largest coordinated neuroimaging study of schizophrenia white matter to date.</p>
+    </div>
+
+    <p>Key findings from ENIGMA and related work:</p>
+
+    <div class="table-wrap" style="margin:1.5rem 0;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>White Matter Region</th>
+            <th>Effect Size (Cohen's d)</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Anterior corona radiata</td>
+            <td>−0.42</td>
+            <td>Strongest effect; connects frontal cortex to thalamus and limbic structures</td>
+          </tr>
+          <tr>
+            <td>Corpus callosum (genu)</td>
+            <td>−0.37 to −0.42</td>
+            <td>Major interhemispheric bridge, critical for bilateral coordination</td>
+          </tr>
+          <tr>
+            <td>Uncinate fasciculus</td>
+            <td>−0.30 to −0.37</td>
+            <td>Connects frontal lobe to anterior temporal regions; implicated in memory and emotion</td>
+          </tr>
+          <tr>
+            <td>Cingulum bundle</td>
+            <td>−0.25 to −0.35</td>
+            <td>Major connector of default mode network regions</td>
+          </tr>
+          <tr>
+            <td>Sensorimotor tracts (CST, etc.)</td>
+            <td>Relatively spared</td>
+            <td>Primary motor/sensory connections largely intact — disruption is not global</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The pattern — <strong>preferential disruption of associative connections</strong> linking frontal, parietal, temporal, and limbic regions, with relative sparing of sensorimotor tracts — has been replicated consistently across cohorts worldwide.</p>
+  </section>
+
+  <!-- Rich Club -->
+  <section class="section reveal">
+    <h2>Rich Club Disruption: Why It Matters</h2>
+
+    <p>The most theoretically significant structural finding in schizophrenia connectomics is the <strong>selective disruption of rich club connections</strong>. Van den Heuvel, Sporns, Collin et al. (JAMA Psychiatry, 2013) showed that schizophrenia does not reduce all white matter connections equally — it preferentially disrupts the dense interconnections among the brain's most highly connected hub regions.</p>
+
+    <div class="card-grid" style="margin:1.5rem 0;">
+      <div class="card card-accent">
+        <h4>What is disrupted</h4>
+        <p>The <em>feeder</em> connections (from non-hub regions to rich-club hubs) and the <em>rich-club</em> connections (hub-to-hub) are significantly reduced. The <em>local</em> connections (among peripheral, non-hub nodes) are relatively preserved.</p>
+      </div>
+      <div class="card card-accent teal">
+        <h4>Why it's consequential</h4>
+        <p>Rich club connections are the "backbone" of global brain communication. Their disruption impairs information integration across the whole brain — not just in one functional system — producing the diffuse, multi-domain cognitive deficits characteristic of schizophrenia.</p>
+      </div>
+      <div class="card card-accent gold">
+        <h4>Genetic link</h4>
+        <p>Collin et al. (Schizophrenia Bulletin, 2014) found that <em>unaffected siblings</em> of schizophrenia patients show intermediate levels of rich club connectivity — between patients and unrelated controls. Li et al. (BMC Psychiatry, 2024) showed rich club disruption correlates with polygenic risk scores, directly linking macroscopic topology to molecular genetics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FC Evidence -->
+  <section class="section reveal">
+    <h2>Functional Connectivity Evidence</h2>
+
+    <p>The functional connectivity picture in schizophrenia is more heterogeneous than the structural findings, but several themes emerge robustly:</p>
+
+    <h3 style="margin:1.5rem 0 0.5rem;">1. Dominant Hypoconnectivity</h3>
+    <p>A meta-analysis of 76 resting-state fMRI studies (Dong et al., Frontiers in Psychiatry, 2019; 2,588 patients, 2,567 controls) found dominant <strong>hypoconnectivity</strong> — reduced correlations — within the default mode network, frontoparietal network, and salience network. Some regions show hyperconnectivity, but underconnection predominates.</p>
+
+    <h3 style="margin:1.5rem 0 0.5rem;">2. Reduced Temporal Flexibility</h3>
+    <p>Dynamic FC studies (analysing how FC changes over time within a scanning session, rather than treating it as static) reveal that schizophrenia patients show a "<strong>slowed-down</strong>" system with reduced temporal flexibility between brain states (Reinen, Cabral et al., Schizophrenia Bulletin, 2023). The brain appears to be stuck — less able to transition fluidly between different functional configurations. This may reflect the reduced metastability predicted by Kuramoto modelling on disrupted structural connectomes.</p>
+
+    <h3 style="margin:1.5rem 0 0.5rem;">3. Graph Metric Paradox</h3>
+    <div class="callout callout-note" style="margin-bottom:1.2rem;">
+      <p><strong>What do "segregation" and "integration" actually mean?</strong> Segregation is local clustering — how tightly each region's neighbours are interconnected with each other, enabling specialised local processing. Integration is global efficiency — how quickly information can travel across the whole brain via hub relays. Think of it as the difference between a city's dense local neighbourhood roads (segregation) and the motorway network connecting cities (integration). Both are reduced in schizophrenia. <a href="analytical-methods.html#graph-theory">Full explanation in the Methods section →</a></p>
+    </div>
+    <p>A meta-analysis of 48 graph theory studies (Neuroscience &amp; Biobehavioral Reviews, 2023) found something interesting: while structural connectome graph metrics consistently show reduced segregation and integration in schizophrenia, functional connectome graph metrics showed <strong>no significant group differences except small-worldness</strong>. Two possible explanations: (a) functional networks show compensatory reconfiguration that partially masks structural damage; (b) there is substantial methodological heterogeneity across studies that dilutes the signal.</p>
+
+    <!-- Tab: SC-FC coupling in SZ -->
+    <h3 style="margin:1.5rem 0 0.5rem;">4. The SC–FC Coupling Paradox</h3>
+    <p>One of the field's most puzzling findings: SC–FC coupling changes in <em>opposite</em> directions depending on illness stage:</p>
+
+    <div class="card-grid" style="margin:1rem 0;">
+      <div class="card card-accent plum">
+        <h4>First-Episode Patients</h4>
+        <p><strong>Decreased</strong> SC–FC coupling (Zhang et al., BMC Medicine, 2024). Possible interpretation: active disruption of normal structure–function relationships as illness emerges.</p>
+      </div>
+      <div class="card card-accent rust">
+        <h4>Chronic Patients</h4>
+        <p><strong>Increased</strong> SC–FC coupling (van den Heuvel et al., 2013). Possible interpretation: when rich club connections are damaged, the brain's remaining connections become more rigidly determining of function — the brain loses its flexible "degrees of freedom."</p>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <p><strong>Still unresolved:</strong> Whether these represent a true developmental trajectory (coupling decreases, then increases as illness progresses) or reflect confounds like medication effects, illness severity selection, or different structural damage patterns in first-episode vs. chronic samples. Longitudinal studies tracking the same patients over time are needed.</p>
+    </div>
+  </section>
+
+  <!-- Unresolved -->
+  <section class="section reveal">
+    <h2>What Remains Unresolved</h2>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Cause vs. Consequence <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Does structural disconnection (reduced white matter FA) <em>cause</em> functional dysconnectivity, or is it downstream of the primary molecular pathology (NMDA receptor dysfunction → synaptic pruning → white matter changes)? Longitudinal studies following first-episode patients show that some structural changes predate illness onset (visible in prodromal patients), while others appear to progress after illness onset — but the direction of causality between SC changes and FC changes remains debated.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Heterogeneity: One Disease or Many? <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>No single connectivity profile characterises <em>all</em> patients diagnosed with schizophrenia. Data-driven approaches that cluster patients based on their connectivity patterns reveal 2–3 distinct neuroanatomical subtypes with different clinical profiles, different symptom patterns, and possibly different genetic bases. This is not just a nuisance — it may explain why clinical trials of treatments fail: if schizophrenia is actually 2–3 biologically distinct conditions sharing a surface-level symptom profile, treatments that work for one subtype may fail in the others.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Medication Confounds <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Nearly all studies of chronic schizophrenia use medicated patients. Antipsychotic medications (which primarily block dopamine D2 receptors) affect both structural and functional connectivity — antipsychotics increase striatal FC, alter frontal FC, and may affect white matter microstructure over long-term use. Disentangling illness effects from medication effects requires either first-episode/medication-naïve samples, careful statistical control, or pharmacological challenge designs. The Lausanne dataset (Zenodo 3758534) contains medicated patients, which is typical but requires caution in interpretation.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        Cross-Disorder Specificity <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>Many connectivity findings in schizophrenia overlap substantially with bipolar disorder, major depression, and autism spectrum disorder. The ENIGMA white matter findings show overlapping patterns across psychiatric diagnoses. This raises the question: are connectivity biomarkers measuring schizophrenia-specific pathology, or are they indexing a general dimension of psychiatric illness (perhaps related to global cognitive function)? Transdiagnostic studies suggest the latter — raising important questions about diagnostic validity and the search for schizophrenia-specific biomarkers.</p>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">
+        2025 Frontier: Epicentre Mapping <span class="acc-icon">▶</span>
+      </div>
+      <div class="accordion-body">
+        <p>The ENIGMA worldwide study (Molecular Psychiatry, 2024; 2,439 patients, 2,867 controls from 26 sites) used epicentre mapping — identifying which brain regions' connectivity patterns most closely resemble the overall pattern of cortical alterations — to find that <strong>paralimbic and frontal regions</strong> are the spatial origin points of cortical alterations in schizophrenia. This methodology, borrowed from neurodegeneration research, identifies where pathology likely "starts" and spreads from, even when the measured alterations are diffuse. It is the largest and most spatially precise schizophrenia connectomics study to date.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="page-nav-row">
+    <a href="big-questions.html" class="page-nav-btn">
+      <span class="nav-dir">← Previous</span>
+      <span class="nav-title">The Big Questions</span>
+    </a>
+    <a href="analytical-methods.html" class="page-nav-btn next">
+      <span class="nav-dir">Next →</span>
+      <span class="nav-title">Analytical Methods</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Computational Connectomics Field Guide · Educational resource based on peer-reviewed literature through 2025</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
